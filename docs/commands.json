@@ -1,0 +1,284 @@
+{
+  "wait": [
+    "General",
+    "wait [time]",
+    "Waits [time] seconds before executing the next command.",
+    "wait 10"
+  ],
+  "fb.Get": [
+    "Feedback",
+    "fb.Get",
+    "Returns the status of the Z-Controller. \n1: Feedback loop ON\n0: Feedback loop OFF",
+    "fb.Get"
+  ],
+  "fb.Set": [
+    "Feedback",
+    "fb.Set [status]",
+    "Sets the status of the Z-Controller to [status].\n[status]: 1 – Feedback loop ON\n[status]: 0 – Feedback loop OFF",
+    "fb.Set 1"
+  ],
+  "bias.Get": [
+    "Bias and current",
+    "bias.Get",
+    "Returns the bias voltage in Volts.",
+    "bias.Get"
+  ],
+  "bias.Set": [
+    "Bias and current",
+    "bias.Set [bias voltage]",
+    "Sets the bias voltage to [bias voltage].",
+    "bias.Set 0.5"
+  ],
+  "bias.Add": [
+    "Bias and current",
+    "bias.Add [change]",
+    "Adds [change] in volts to the present sample bias. Use a negative value to decrease it.",
+    "bias.Add 0.1"
+  ],
+  "current.Get": [
+    "Bias and current",
+    "current.Get",
+    "Returns the setpoint current in Ampere.",
+    "current.Get"
+  ],
+  "current.Set": [
+    "Bias and current",
+    "current.Set [current]",
+    "Sets the setpoint current to [current]",
+    "current.Set 200e-12"
+  ],
+  "current.Add": [
+    "Bias and current",
+    "current.Add [change]",
+    "Adds [change] in amperes to the present tunnelling current setpoint. Use a negative value to decrease it.",
+    "current.Add 100e-12"
+  ],
+  "scan.Start": [
+    "Scan",
+    "scan.Start",
+    "Starts a new scan of an image.\nNote: Next command in the list is executed directly, it does not wait until the scan is finished.",
+    "scan.Start"
+  ],
+  "scan.Wait": [
+    "Scan",
+    "scan.Wait",
+    "Waits until the current scan is finished. Next command in the list is not executed until the scan is finished.",
+    "scan.Wait"
+  ],
+  "scan.PositionGet": [
+    "Scan",
+    "scan.PositionGet",
+    "Returns the X and Y coordinates of the scan frame center in metres.",
+    "scan.PositionGet"
+  ],
+  "scan.PositionSet": [
+    "Scan",
+    "scan.PositionSet [x] [y]",
+    "Sets the frame center to the absolute coordinates [x] and [y] in metres, preserving size and angle.",
+    "scan.PositionSet 5e-9 -10e-9"
+  ],
+  "scan.PositionAdd": [
+    "Scan",
+    "scan.PositionAdd [dx] [dy]",
+    "Adds [dx] and [dy] in metres to the current frame center. Returns the target coordinates. Use scan.PositionGet to read back the center.",
+    "scan.PositionAdd 10e-9 0"
+  ],
+  "scan.SizeGet": [
+    "Scan",
+    "scan.SizeGet",
+    "Returns the width and height of the scan frame in metres.",
+    "scan.SizeGet"
+  ],
+  "scan.SizeSet": [
+    "Scan",
+    "scan.SizeSet [width] [height]",
+    "Sets the frame width and height in metres. Both must be positive. The center and angle are preserved.",
+    "scan.SizeSet 20e-9 10e-9"
+  ],
+  "scan.AngleGet": [
+    "Scan",
+    "scan.AngleGet",
+    "Returns the frame angle in degrees. Positive angles are clockwise.",
+    "scan.AngleGet"
+  ],
+  "scan.AngleSet": [
+    "Scan",
+    "scan.AngleSet [angle]",
+    "Sets the absolute angle in degrees, preserving the center and size. Positive angles are clockwise.",
+    "scan.AngleSet 30"
+  ],
+  "scan.PixelsGet": [
+    "Scan",
+    "scan.PixelsGet",
+    "Returns the number of pixels per line followed by the number of scan lines.",
+    "scan.PixelsGet"
+  ],
+  "scan.PixelsSet": [
+    "Scan",
+    "scan.PixelsSet [pixels] [lines]",
+    "Sets the pixels per line and number of lines without changing the recorded channels. Both counts must be positive integers. Nanonis rounds pixels per line to the nearest multiple of 16.",
+    "scan.PixelsSet 256 128"
+  ],
+  "biasSpec.Start": [
+    "Spectroscopy and lock-in",
+    "biasSpec.Start",
+    "Performs bias spectroscopy.",
+    "biasSpec.Start"
+  ],
+  "biasSpec.LimitsGet": [
+    "Spectroscopy and lock-in",
+    "biasSpec.LimitsGet",
+    "Returns the start and end values for bias spectroscopy.",
+    "biasSpec.LimitsGet"
+  ],
+  "biasSpec.LimitsSet": [
+    "Spectroscopy and lock-in",
+    "biasSpec.LimitsSet [start] [end]",
+    "Sets the start and end values for bias spectroscopy to [start] and [end] respectively.",
+    "biasSpec.LimitsSet -250e-3 50e-3"
+  ],
+  "biasSpec.SweepsSet": [
+    "Spectroscopy and lock-in",
+    "biasSpec.SweepsSet [number]",
+    "Sets the number of sweeps for bias spectroscopy to [number].",
+    "biasSpec.SweepsSet 4"
+  ],
+  "biasSpec.PointsSet": [
+    "Spectroscopy and lock-in",
+    "biasSpec.PointsSet [number]",
+    "Sets the number of points for bias spectroscopy to [number].",
+    "biasSpec.PointsSet 1024"
+  ],
+  "lockin.FreqGet": [
+    "Spectroscopy and lock-in",
+    "lockin.FreqGet",
+    "Returns the frequency of the Lock-In (demod. number 1).",
+    "lockin.FreqGet"
+  ],
+  "lockin.FreqSet": [
+    "Spectroscopy and lock-in",
+    "lockin.FreqSet [frequency]",
+    "Sets the frequency of the Lock-In (demod. number 1) to [frequency].",
+    "lockin.FreqSet 187.0"
+  ],
+  "lockin.AmplGet": [
+    "Spectroscopy and lock-in",
+    "lockin.AmplGet",
+    "Returns the amplitude of the Lock-In (demod. number 1).",
+    "lockin.AmplGet"
+  ],
+  "lockin.AmplSet": [
+    "Spectroscopy and lock-in",
+    "lockin.AmplSet [amplitude]",
+    "Sets the amplitude of the Lock-In (demod. number 1) to [amplitude].",
+    "lockin.AmplSet 5e-3"
+  ],
+  "lockin.PhaseGet": [
+    "Spectroscopy and lock-in",
+    "lockin.PhaseGet",
+    "Returns the phase of the Lock-In (demod. number 1).",
+    "lockin.PhaseGet"
+  ],
+  "lockin.PhaseSet": [
+    "Spectroscopy and lock-in",
+    "lockin.PhaseSet [phase]",
+    "Sets the phase of the Lock-In (demod. number 1) to [phase].",
+    "lockin.PhaseSet 55.8"
+  ],
+  "lockin.ModSet": [
+    "Spectroscopy and lock-in",
+    "lockin.ModSet [status]",
+    "Sets the status of the Lock-In (demod. number 1) modulation to [status].\n[status]: 1 – Modulation ON\n[status]: 0 – Modulation OFF",
+    "lockin.ModSet 1"
+  ],
+  "atomtrack.ModSet": [
+    "Atom tracking",
+    "atomtrack.ModSet [status]",
+    "Turns atom tracking modulation on/off.\n[status]: 1 – Modulation ON\n[status]: 0 – Modulation OFF",
+    "atomtrack.ModSet 1"
+  ],
+  "atomtrack.CtrlSet": [
+    "Atom tracking",
+    "atomtrack.CtrlSet [status]",
+    "Turns atom tracking controller on/off.\n[status]: 1 – Controller ON\n[status]: 0 – Controller OFF",
+    "atomtrack.CtrlSet 1"
+  ],
+  "atomtrack.DriftMeasSet": [
+    "Atom tracking",
+    "atomtrack.DriftMeasSet [status]",
+    "Turns atom tracking drift measurement on/off.\n[status]: 1 – Drift measurement ON\n[status]: 0 – Drift measurement OFF",
+    "atomtrack.DriftMeasSet 1"
+  ],
+  "atomtrack.DriftComp": [
+    "Atom tracking",
+    "atomtrack.DriftComp",
+    "Applies the drift measurement to the drift compensation.",
+    "atomtrack.DriftComp"
+  ],
+  "z.Get": [
+    "Tip position",
+    "z.Get",
+    "Returns the vertical tip position in metres.",
+    "z.Get"
+  ],
+  "z.Set": [
+    "Tip position",
+    "z.Set [Z]",
+    "Moves the tip to the absolute vertical coordinate [Z] in metres.",
+    "z.Set 50e-9"
+  ],
+  "xy.Get": [
+    "Tip position",
+    "xy.Get",
+    "Returns the lateral tip coordinates (X, Y) in metres.",
+    "xy.Get"
+  ],
+  "xy.Set": [
+    "Tip position",
+    "xy.Set [X] [Y]",
+    "Moves the tip to the absolute lateral coordinates [X] and [Y] in metres.",
+    "xy.Set 5e-9 -30e-9"
+  ],
+  "x.Add": [
+    "Tip position",
+    "x.Add [dx]",
+    "Moves the tip by [dx] metres along X. Positive values increase X and negative values decrease it. Y stays unchanged.",
+    "x.Add 100e-12"
+  ],
+  "y.Add": [
+    "Tip position",
+    "y.Add [dy]",
+    "Moves the tip by [dy] metres along Y. Positive values increase Y and negative values decrease it. X stays unchanged.",
+    "y.Add -50e-12"
+  ],
+  "z.Add": [
+    "Tip position",
+    "z.Add [dz]",
+    "Moves the tip by [dz] metres along Z. Positive values increase Z and negative values decrease it. Switch feedback off before moving the tip along Z.",
+    "z.Add 10e-12"
+  ],
+  "withdraw": [
+    "Tip position",
+    "withdraw",
+    "Withdraws the tip.",
+    "withdraw"
+  ],
+  "drift.Get": [
+    "Drift compensation",
+    "drift.Get",
+    "Returns the status and drift compensation values for x-, y- and z-direction.",
+    "drift.Get"
+  ],
+  "drift.Set": [
+    "Drift compensation",
+    "drift.Set [status] [Vx] [Vy] [Vz]",
+    "Sets the values for the drift compensation in x-, y- and z-direction.\n[status]: 1 – compensation ON, 0 – compensation OFF\n[Vx]: x-direction\n[Vy]: y-direction\n[Vz]: z-direction",
+    "drift.Set 1 10e-15 0 30e-15"
+  ],
+  "drift.correctZ": [
+    "Drift compensation",
+    "drift.correctZ [time]",
+    "Estimates and corrects the drift in z-direction by measuring drift for [time] seconds.",
+    "drift.correctZ 120"
+  ]
+}

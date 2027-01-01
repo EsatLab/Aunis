@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "Please cite Aunis when using it in your research."
+title: "Aunis"
+type: software
+authors:
+  - family-names: Esat
+    given-names: Taner
+version: 1.0.0
+license: GPL-3.0-only
+repository-code: "https://github.com/EsatLab/Aunis"
