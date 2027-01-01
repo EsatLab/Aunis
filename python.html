@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="./">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
+
+    <title>Python API &#8212; Aunis</title>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=649a27d8" />
+    <link rel="stylesheet" type="text/css" href="_static/basic.css?v=fb9458d3" />
+    <link rel="stylesheet" type="text/css" href="_static/site.css?v=46dd5021" />
+    <script src="_static/documentation_options.js?v=a12e3537"></script>
+    <script src="_static/doctools.js?v=9a2dae69"></script>
+    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/site.js?v=a98789dd"></script>
+    <link rel="icon" href="_static/aunis.svg"/>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="API reference" href="api.html" />
+    <link rel="prev" title="Scripting" href="scripting.html" />
+<script>document.documentElement.dataset.mode=localStorage.getItem('aunis-mode')||'light'</script>
+
+  </head><body>
+<header><div class="top">
+<a class="brand" href="index.html"><img src="_static/aunis.svg" alt="">Aunis <small>1.0.0</small></a>
+<nav><a href="start.html" >Getting started</a><a href="gui.html" >Graphical interface</a><a href="scripting.html" >Scripting</a><a href="#" aria-current="page">Python API</a><a href="api.html" >API reference</a></nav>
+<form action="search.html" role="search"><input type="search" name="q" placeholder="Search docs" aria-label="Search documentation"></form>
+<button id="mode" title="Switch color theme" aria-label="Switch color theme">◐</button>
+</div></header>
+
+<div class="frame ">
+
+<aside><ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="start.html">Getting started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gui.html">Graphical interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="scripting.html">Scripting</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Python API</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="api.html">API reference</a></li>
+</ul>
+</aside>
+
+<main role="main">
+
+  <section id="python-api">
+<h1>Python API<a class="headerlink" href="#python-api" title="Link to this heading">¶</a></h1>
+<p>The Aunis Python API provides direct programmatic access to the same commands used by the scripting interface and GUI. For example, <code class="docutils literal notranslate"><span class="pre">aunis.bias.get()</span></code> reads the sample bias and <code class="docutils literal notranslate"><span class="pre">aunis.z.get()</span></code> reads the vertical tip position.</p>
+<section id="connecting-to-nanonis">
+<h2>Connecting to Nanonis<a class="headerlink" href="#connecting-to-nanonis" title="Link to this heading">¶</a></h2>
+<p>A connection can be created and individual commands can then be called directly:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span> <span class="nn">aunis</span> <span class="kn">import</span> <span class="n">Aunis</span>
+
+<span class="n">aunis</span> <span class="o">=</span> <span class="n">Aunis</span><span class="p">(</span><span class="s2">&quot;127.0.0.1&quot;</span><span class="p">,</span> <span class="mi">6501</span><span class="p">)</span>
+<span class="n">aunis</span><span class="o">.</span><span class="n">connect</span><span class="p">()</span>
+
+<span class="n">aunis</span><span class="o">.</span><span class="n">bias</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="mf">0.1</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">aunis</span><span class="o">.</span><span class="n">z</span><span class="o">.</span><span class="n">get</span><span class="p">())</span>  <span class="c1"># Vertical tip position in metres</span>
+
+<span class="n">aunis</span><span class="o">.</span><span class="n">disconnect</span><span class="p">()</span>
+</pre></div>
+</div>
+</section>
+<section id="using-the-context-manager">
+<h2>Using the context manager<a class="headerlink" href="#using-the-context-manager" title="Link to this heading">¶</a></h2>
+<p>Alternatively, the API can be used with a <code class="docutils literal notranslate"><span class="pre">with</span></code> statement. This automatically closes the connection when the block is exited, including when an error occurs:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span> <span class="nn">aunis</span> <span class="kn">import</span> <span class="n">Aunis</span>
+
+<span class="k">with</span> <span class="n">Aunis</span><span class="p">(</span><span class="s2">&quot;127.0.0.1&quot;</span><span class="p">,</span> <span class="mi">6501</span><span class="p">)</span> <span class="k">as</span> <span class="n">aunis</span><span class="p">:</span>
+    <span class="n">aunis</span><span class="o">.</span><span class="n">bias</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="mf">0.1</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">aunis</span><span class="o">.</span><span class="n">z</span><span class="o">.</span><span class="n">get</span><span class="p">())</span>  <span class="c1"># Vertical tip position in metres</span>
+</pre></div>
+</div>
+</section>
+<section id="command-namespaces">
+<h2>Command namespaces<a class="headerlink" href="#command-namespaces" title="Link to this heading">¶</a></h2>
+<p>Aunis groups related commands into <strong>namespaces</strong>. In <code class="docutils literal notranslate"><span class="pre">aunis.bias.set(0.1)</span></code>, <code class="docutils literal notranslate"><span class="pre">aunis</span></code> is the connected client, <code class="docutils literal notranslate"><span class="pre">bias</span></code> selects the sample bias, and <code class="docutils literal notranslate"><span class="pre">set(0.1)</span></code> sets it to 0.1 V. In an editor with autocompletion, type <code class="docutils literal notranslate"><span class="pre">aunis.bias.</span></code> to see the available methods.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">aunis</span><span class="o">.</span><span class="n">bias</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="mf">0.100</span><span class="p">)</span>           <span class="c1"># Set the bias to 100 mV</span>
+<span class="n">voltage</span> <span class="o">=</span> <span class="n">aunis</span><span class="o">.</span><span class="n">bias</span><span class="o">.</span><span class="n">get</span><span class="p">()</span>      <span class="c1"># Read the bias in volts</span>
+<span class="n">voltage</span> <span class="o">=</span> <span class="n">aunis</span><span class="o">.</span><span class="n">bias</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="mf">0.050</span><span class="p">)</span> <span class="c1"># Increase it by 50 mV to 150 mV</span>
+<span class="n">voltage</span> <span class="o">=</span> <span class="n">aunis</span><span class="o">.</span><span class="n">bias</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="o">-</span><span class="mf">0.02</span><span class="p">)</span> <span class="c1"># Decrease it by 20 mV to 130 mV</span>
+</pre></div>
+</div>
+<p>Use <code class="docutils literal notranslate"><span class="pre">set()</span></code> to specify the target value and <code class="docutils literal notranslate"><span class="pre">add()</span></code> to specify a change. Each call to <code class="docutils literal notranslate"><span class="pre">add()</span></code> reads the current value, adds the signed argument and applies the result. The argument uses the same units as the quantity. For example, <code class="docutils literal notranslate"><span class="pre">aunis.current.add(10e-12)</span></code> increases the tunnelling current setpoint by 10 pA.</p>
+<p>The available namespaces are grouped by task.</p>
+<ul class="simple">
+<li><p><strong>Junction settings</strong> — <code class="docutils literal notranslate"><span class="pre">bias</span></code> controls the sample bias, <code class="docutils literal notranslate"><span class="pre">current</span></code> the tunnelling current setpoint and <code class="docutils literal notranslate"><span class="pre">fb</span></code> the Z feedback loop.</p></li>
+<li><p><strong>Tip position</strong> — <code class="docutils literal notranslate"><span class="pre">xy</span></code> reads or sets both lateral coordinates. Use <code class="docutils literal notranslate"><span class="pre">x</span></code> or <code class="docutils literal notranslate"><span class="pre">y</span></code> to move along one lateral axis and <code class="docutils literal notranslate"><span class="pre">z</span></code> to read or change the vertical position.</p></li>
+<li><p><strong>Measurements</strong> — <code class="docutils literal notranslate"><span class="pre">scan</span></code> controls the scan frame and image acquisition, <code class="docutils literal notranslate"><span class="pre">bias_spec</span></code> bias spectroscopy and <code class="docutils literal notranslate"><span class="pre">lockin</span></code> the lock-in settings.</p></li>
+<li><p><strong>Tracking and drift</strong> — <code class="docutils literal notranslate"><span class="pre">atomtrack</span></code> controls atom tracking and <code class="docutils literal notranslate"><span class="pre">drift</span></code> controls drift compensation.</p></li>
+</ul>
+</section>
+<section id="from-text-scripts-to-python">
+<h2>From text scripts to Python<a class="headerlink" href="#from-text-scripts-to-python" title="Link to this heading">¶</a></h2>
+<p>Python follows the same command order as text scripts. Camel-case names become snake_case. For example, <code class="docutils literal notranslate"><span class="pre">biasSpec.LimitsSet</span></code> becomes <code class="docutils literal notranslate"><span class="pre">aunis.bias_spec.limits_set()</span></code>.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">aunis</span><span class="o">.</span><span class="n">bias_spec</span><span class="o">.</span><span class="n">limits_set</span><span class="p">(</span><span class="o">-</span><span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">)</span>  <span class="c1"># biasSpec.LimitsSet</span>
+<span class="n">limits</span> <span class="o">=</span> <span class="n">aunis</span><span class="o">.</span><span class="n">bias_spec</span><span class="o">.</span><span class="n">limits_get</span><span class="p">()</span>  <span class="c1"># biasSpec.LimitsGet</span>
+<span class="n">aunis</span><span class="o">.</span><span class="n">lockin</span><span class="o">.</span><span class="n">phase_set</span><span class="p">(</span><span class="mf">90.0</span><span class="p">)</span>           <span class="c1"># lockin.PhaseSet</span>
+</pre></div>
+</div>
+</section>
+<section id="combining-commands">
+<h2>Combining commands<a class="headerlink" href="#combining-commands" title="Link to this heading">¶</a></h2>
+<p>Commands can be combined with standard Python functionality:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span> <span class="nn">aunis</span> <span class="kn">import</span> <span class="n">Aunis</span>
+
+<span class="k">with</span> <span class="n">Aunis</span><span class="p">(</span><span class="s2">&quot;127.0.0.1&quot;</span><span class="p">,</span> <span class="mi">6501</span><span class="p">)</span> <span class="k">as</span> <span class="n">aunis</span><span class="p">:</span>
+    <span class="k">for</span> <span class="n">voltage</span> <span class="ow">in</span> <span class="p">[</span><span class="mf">0.05</span><span class="p">,</span> <span class="mf">0.10</span><span class="p">,</span> <span class="mf">0.15</span><span class="p">]:</span>
+        <span class="n">aunis</span><span class="o">.</span><span class="n">bias</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">voltage</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">voltage</span><span class="p">,</span> <span class="n">aunis</span><span class="o">.</span><span class="n">z</span><span class="o">.</span><span class="n">get</span><span class="p">())</span>
+</pre></div>
+</div>
+</section>
+<section id="executing-text-scripts">
+<h2>Executing text scripts<a class="headerlink" href="#executing-text-scripts" title="Link to this heading">¶</a></h2>
+<p>Existing Aunis scripts can also be executed through the Python API:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span> <span class="nn">aunis</span> <span class="kn">import</span> <span class="n">Aunis</span>
+
+<span class="n">script</span> <span class="o">=</span> <span class="s2">&quot;&quot;&quot;</span>
+<span class="s2">list voltages [0.05, 0.10, 0.15]</span>
+
+<span class="s2">for voltage in voltages</span>
+<span class="s2">    bias.Set $voltage</span>
+<span class="s2">end</span>
+<span class="s2">&quot;&quot;&quot;</span>
+
+<span class="k">with</span> <span class="n">Aunis</span><span class="p">(</span><span class="s2">&quot;127.0.0.1&quot;</span><span class="p">,</span> <span class="mi">6501</span><span class="p">)</span> <span class="k">as</span> <span class="n">aunis</span><span class="p">:</span>
+    <span class="n">aunis</span><span class="o">.</span><span class="n">run_script</span><span class="p">(</span><span class="n">script</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Use <code class="docutils literal notranslate"><span class="pre">Aunis().parse_script(script)</span></code> to check and expand a script without a connection. Parsing does not establish whether the values are appropriate for the microscope.</p>
+</section>
+<section id="direct-driver-access">
+<h2>Direct driver access<a class="headerlink" href="#direct-driver-access" title="Link to this heading">¶</a></h2>
+<p>While connected, <code class="docutils literal notranslate"><span class="pre">aunis.nanonis</span></code> gives access to the underlying driver. Direct calls bypass Aunis command validation and return the driver’s native response.</p>
+<p>See the <a class="reference internal" href="api.html"><span class="doc">API reference</span></a> for all public classes, methods and properties.</p>
+</section>
+</section>
+
+
+<div class="turn"><a href="scripting.html">← Scripting</a><a href="api.html">API reference →</a></div>
+</main>
+<aside class="right"><ul>
+<li><a class="reference internal" href="#">Python API</a><ul>
+<li><a class="reference internal" href="#connecting-to-nanonis">Connecting to Nanonis</a></li>
+<li><a class="reference internal" href="#using-the-context-manager">Using the context manager</a></li>
+<li><a class="reference internal" href="#command-namespaces">Command namespaces</a></li>
+<li><a class="reference internal" href="#from-text-scripts-to-python">From text scripts to Python</a></li>
+<li><a class="reference internal" href="#combining-commands">Combining commands</a></li>
+<li><a class="reference internal" href="#executing-text-scripts">Executing text scripts</a></li>
+<li><a class="reference internal" href="#direct-driver-access">Direct driver access</a></li>
+</ul>
+</li>
+</ul>
+</aside>
+</div>
+<footer>Aunis 1.0.0 &nbsp; · &nbsp; <a href="genindex.html">General index</a> &nbsp; · &nbsp; <a href="index.html#how-to-cite-aunis">Citation</a> · <a href="index.html#support-and-contributions">Contact</a> · <a href="https://github.com/EsatLab/Aunis">GitHub</a>
+<div>© 2027 Taner Esat · <a href="http://www.esat-lab.com/">Esat Lab</a> · <a href="https://www.fz-juelich.de/en/pgi/pgi-3">PGI-3</a> · <a href="https://www.fz-juelich.de/en">Forschungszentrum Jülich</a></div>
+</footer>
+  </body>
+</html>

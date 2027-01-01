@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="./">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
+
+    <title>Graphical interface &#8212; Aunis</title>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=649a27d8" />
+    <link rel="stylesheet" type="text/css" href="_static/basic.css?v=fb9458d3" />
+    <link rel="stylesheet" type="text/css" href="_static/site.css?v=46dd5021" />
+    <script src="_static/documentation_options.js?v=a12e3537"></script>
+    <script src="_static/doctools.js?v=9a2dae69"></script>
+    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/site.js?v=a98789dd"></script>
+    <link rel="icon" href="_static/aunis.svg"/>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Scripting" href="scripting.html" />
+    <link rel="prev" title="Getting started" href="start.html" />
+<script>document.documentElement.dataset.mode=localStorage.getItem('aunis-mode')||'light'</script>
+
+  </head><body>
+<header><div class="top">
+<a class="brand" href="index.html"><img src="_static/aunis.svg" alt="">Aunis <small>1.0.0</small></a>
+<nav><a href="start.html" >Getting started</a><a href="#" aria-current="page">Graphical interface</a><a href="scripting.html" >Scripting</a><a href="python.html" >Python API</a><a href="api.html" >API reference</a></nav>
+<form action="search.html" role="search"><input type="search" name="q" placeholder="Search docs" aria-label="Search documentation"></form>
+<button id="mode" title="Switch color theme" aria-label="Switch color theme">◐</button>
+</div></header>
+
+<div class="frame ">
+
+<aside><ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="start.html">Getting started</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Graphical interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="scripting.html">Scripting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="python.html">Python API</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="api.html">API reference</a></li>
+</ul>
+</aside>
+
+<main role="main">
+
+  <section id="graphical-interface">
+<h1>Graphical interface<a class="headerlink" href="#graphical-interface" title="Link to this heading">¶</a></h1>
+<a class="reference internal image-reference" href="_images/gui2.png"><img alt="Aunis — main window" src="_images/gui2.png" style="width: 540px;" /></a>
+<section id="status">
+<h2>Status<a class="headerlink" href="#status" title="Link to this heading">¶</a></h2>
+<p>Displays whether the connection to the Nanonis software is established.</p>
+<ul class="simple">
+<li><p>If connected, the current bias voltage and setpoint current are shown.</p></li>
+<li><p>Feedback control can be toggled ON/OFF by pressing the button next to the Feedback label.</p></li>
+<li><p>To establish a connection, press the Connect button.</p></li>
+<li><p>TCP parameters can be configured under Settings.</p></li>
+</ul>
+</section>
+<section id="scripting">
+<h2>Scripting<a class="headerlink" href="#scripting" title="Link to this heading">¶</a></h2>
+<p>Provides a text area for entering and executing script commands.</p>
+<ul class="simple">
+<li><p>Enter one or more commands (see <a class="reference internal" href="scripting.html"><span class="doc">Scripting</span></a>).</p></li>
+<li><p>The system performs a syntax check before execution to ensure that all commands are valid.</p></li>
+<li><p>Press Run to execute commands sequentially.</p></li>
+<li><p>Press Stop to halt execution (note: the current command runs to completion).</p></li>
+<li><p>Use the File menu to save or load scripts.</p></li>
+</ul>
+<p>Suggested commands appear while typing. Use arrow keys and Tab to select a suggestion.</p>
+</section>
+<section id="tip-manipulation">
+<h2>Tip Manipulation<a class="headerlink" href="#tip-manipulation" title="Link to this heading">¶</a></h2>
+<p>Enables manual movement of the tip along the x, y, and z directions.</p>
+<ul class="simple">
+<li><p>Set the desired step size in the Step Size box.</p></li>
+<li><p>Move the tip by pressing the directional buttons:</p></li>
+<li><p>X+ / X− → Moves the tip in the x-direction.</p></li>
+<li><p>Y+ / Y− → Moves the tip in the y-direction.</p></li>
+<li><p>Z+ / Z− → Moves the tip in the z-direction.</p></li>
+<li><p>Each button press adjusts the tip position by the preset step size.</p></li>
+</ul>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p>Switch feedback off before direct Z motion. The movement buttons send relative displacements in pm converted to metres.</p>
+</div>
+<a class="reference internal image-reference" href="_images/gui3.png"><img alt="Aunis — tip manipulation" src="_images/gui3.png" style="width: 540px;" /></a>
+</section>
+<section id="atom-pick-up">
+<h2>Atom pick-up<a class="headerlink" href="#atom-pick-up" title="Link to this heading">¶</a></h2>
+<p>Enables atom pick-up by adjusting the tip height and applying a bias voltage pulse. The tip stabilization point can be changed to predefined values.</p>
+<ul class="simple">
+<li><p>Set the current and bias voltage for stabilizing the tip in the Setpoint box.</p></li>
+<li><p>Set the pulse voltage and approach distance in the Pick Up Procedure box.</p></li>
+<li><p>Press the Run button to execute the procedure. After successful completion, Aunis restores the previous bias, current setpoint and Tip Shaper settings.</p></li>
+</ul>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p>The Tip Shaper module must be open for the atom pick-up to work properly. Check the instrument settings if the procedure is interrupted.</p>
+</div>
+<a class="reference internal image-reference" href="_images/gui4.png"><img alt="Aunis — atom pick-up" src="_images/gui4.png" style="width: 540px;" /></a>
+</section>
+<section id="settings">
+<h2>Settings<a class="headerlink" href="#settings" title="Link to this heading">¶</a></h2>
+<p>Provides configuration options for the TCP connection with the Nanonis software.</p>
+<a class="reference internal image-reference" href="_images/gui5.png"><img alt="Aunis — TCP settings" src="_images/gui5.png" style="width: 540px;" /></a>
+</section>
+</section>
+
+
+<div class="turn"><a href="start.html">← Getting started</a><a href="scripting.html">Scripting →</a></div>
+</main>
+<aside class="right"><ul>
+<li><a class="reference internal" href="#">Graphical interface</a><ul>
+<li><a class="reference internal" href="#status">Status</a></li>
+<li><a class="reference internal" href="#scripting">Scripting</a></li>
+<li><a class="reference internal" href="#tip-manipulation">Tip Manipulation</a></li>
+<li><a class="reference internal" href="#atom-pick-up">Atom pick-up</a></li>
+<li><a class="reference internal" href="#settings">Settings</a></li>
+</ul>
+</li>
+</ul>
+</aside>
+</div>
+<footer>Aunis 1.0.0 &nbsp; · &nbsp; <a href="genindex.html">General index</a> &nbsp; · &nbsp; <a href="index.html#how-to-cite-aunis">Citation</a> · <a href="index.html#support-and-contributions">Contact</a> · <a href="https://github.com/EsatLab/Aunis">GitHub</a>
+<div>© 2027 Taner Esat · <a href="http://www.esat-lab.com/">Esat Lab</a> · <a href="https://www.fz-juelich.de/en/pgi/pgi-3">PGI-3</a> · <a href="https://www.fz-juelich.de/en">Forschungszentrum Jülich</a></div>
+</footer>
+  </body>
+</html>

@@ -1,0 +1,1406 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="./">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
+
+    <title>API reference &#8212; Aunis</title>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=649a27d8" />
+    <link rel="stylesheet" type="text/css" href="_static/basic.css?v=fb9458d3" />
+    <link rel="stylesheet" type="text/css" href="_static/site.css?v=46dd5021" />
+    <script src="_static/documentation_options.js?v=a12e3537"></script>
+    <script src="_static/doctools.js?v=9a2dae69"></script>
+    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/site.js?v=a98789dd"></script>
+    <link rel="icon" href="_static/aunis.svg"/>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="prev" title="Python API" href="python.html" />
+<script>document.documentElement.dataset.mode=localStorage.getItem('aunis-mode')||'light'</script>
+
+  </head><body>
+<header><div class="top">
+<a class="brand" href="index.html"><img src="_static/aunis.svg" alt="">Aunis <small>1.0.0</small></a>
+<nav><a href="start.html" >Getting started</a><a href="gui.html" >Graphical interface</a><a href="scripting.html" >Scripting</a><a href="python.html" >Python API</a><a href="#" aria-current="page">API reference</a></nav>
+<form action="search.html" role="search"><input type="search" name="q" placeholder="Search docs" aria-label="Search documentation"></form>
+<button id="mode" title="Switch color theme" aria-label="Switch color theme">◐</button>
+</div></header>
+
+<div class="frame ">
+
+<aside><ul>
+<li class="toctree-l1"><a class="reference internal" href="start.html">Getting started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gui.html">Graphical interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="scripting.html">Scripting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="python.html">Python API</a></li>
+</ul>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">API reference</a></li>
+</ul>
+</aside>
+
+<main role="main">
+
+  <section id="api-reference">
+<h1>API reference<a class="headerlink" href="#api-reference" title="Link to this heading">¶</a></h1>
+<p>Import <code class="docutils literal notranslate"><span class="pre">Aunis</span></code> from <code class="docutils literal notranslate"><span class="pre">aunis</span></code>. Use the namespace attributes of a client instance to access the command methods. See <a class="reference internal" href="python.html"><span class="doc">Python API</span></a> for introductory examples.</p>
+<section id="client">
+<h2>Client<a class="headerlink" href="#client" title="Link to this heading">¶</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="aunis.Aunis">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">Aunis</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">host</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'127.0.0.1'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">port</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">6501</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">auto_connect</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#aunis.Aunis" title="Link to this definition">¶</a></dt>
+<dd><p>Main interface for controlling Nanonis-based scanning probe microscopy
+experiments.</p>
+<p>The Aunis class manages the connection to the Nanonis software and provides
+access to the available commands through dedicated namespaces.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>host</strong><span class="classifier">str, optional</span></dt><dd><p>Nanonis TCP host, default 127.0.0.1.</p>
+</dd>
+<dt><strong>port</strong><span class="classifier">int, optional</span></dt><dd><p>TCP port, default 6501.</p>
+</dd>
+<dt><strong>auto_connect</strong><span class="classifier">bool, optional</span></dt><dd><p>Connect immediately if True. The default is False.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<dl class="py property">
+<dt class="sig sig-object py" id="aunis.Aunis.connected">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">connected</span></span><a class="headerlink" href="#aunis.Aunis.connected" title="Link to this definition">¶</a></dt>
+<dd><p>Check whether a Nanonis session is open.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt>bool</dt><dd><p>Session status.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="aunis.Aunis.commands">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">commands</span></span><a class="headerlink" href="#aunis.Aunis.commands" title="Link to this definition">¶</a></dt>
+<dd><p>List registered commands.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt>tuple[str, …]</dt><dd><p>Case-sensitive scripting names.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="aunis.Aunis.nanonis">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">nanonis</span></span><a class="headerlink" href="#aunis.Aunis.nanonis" title="Link to this definition">¶</a></dt>
+<dd><p>Access the underlying Nanonis interface.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt>nanonis_spm.Nanonis</dt><dd><p>Driver for the active session.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="aunis.Aunis.host">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">host</span></span><a class="headerlink" href="#aunis.Aunis.host" title="Link to this definition">¶</a></dt>
+<dd><p>Read the configured host.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt>str</dt><dd><p>TCP host name or address.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="aunis.Aunis.port">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">port</span></span><a class="headerlink" href="#aunis.Aunis.port" title="Link to this definition">¶</a></dt>
+<dd><p>Read the configured port.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt>int</dt><dd><p>TCP port number.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="aunis.Aunis.connect">
+<span class="sig-name descname"><span class="pre">connect</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">host</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">port</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#aunis.Aunis.connect" title="Link to this definition">¶</a></dt>
+<dd><p>Connect to Nanonis, closing any previous session.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>host</strong><span class="classifier">str | None</span></dt><dd><p>Nanonis TCP host. Omit to keep the configured address.</p>
+</dd>
+<dt><strong>port</strong><span class="classifier">int | None</span></dt><dd><p>TCP port. Omit to keep the configured port.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="aunis.Aunis.disconnect">
+<span class="sig-name descname"><span class="pre">disconnect</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#aunis.Aunis.disconnect" title="Link to this definition">¶</a></dt>
+<dd><p>Close the current TCP connection.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="aunis.Aunis.call">
+<span class="sig-name descname"><span class="pre">call</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">command</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#aunis.Aunis.call" title="Link to this definition">¶</a></dt>
+<dd><p>Execute one registered scripting command.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>command</strong><span class="classifier">str</span></dt><dd><p>Case-sensitive scripting command name.</p>
+</dd>
+<dt><strong>*args</strong><span class="classifier">Any</span></dt><dd><p>User arguments in scripting order.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>CommandResult</dt><dd><p>Normalized response and values.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="aunis.Aunis.parse_script">
+<span class="sig-name descname"><span class="pre">parse_script</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">script</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#aunis.Aunis.parse_script" title="Link to this definition">¶</a></dt>
+<dd><p>Parse a text script without executing it.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>script</strong><span class="classifier">str</span></dt><dd><p>Aunis script, including any lists and loops.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>list[CommandCall]</dt><dd><p>Prepared commands in execution order.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="aunis.Aunis.run_script">
+<span class="sig-name descname"><span class="pre">run_script</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">script</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#aunis.Aunis.run_script" title="Link to this definition">¶</a></dt>
+<dd><p>Execute a text script in order.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>script</strong><span class="classifier">str</span></dt><dd><p>Aunis script, including any lists and loops.</p>
+</dd>
+<dt><strong>**kwargs</strong><span class="classifier">Any</span></dt><dd><p>Optional cancelled() and on_result(call, result) callbacks.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>list[CommandResult]</dt><dd><p>One result per executed command.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="aunis.Aunis.wait">
+<span class="sig-name descname"><span class="pre">wait</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">duration</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#aunis.Aunis.wait" title="Link to this definition">¶</a></dt>
+<dd><p>Waits time seconds before executing the next command.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>duration</strong><span class="classifier">float</span></dt><dd><p>Whole seconds. The command uses an unsigned integer.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>Scripting command: <code class="docutils literal notranslate"><span class="pre">wait</span></code>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="aunis.Aunis.withdraw">
+<span class="sig-name descname"><span class="pre">withdraw</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#aunis.Aunis.withdraw" title="Link to this definition">¶</a></dt>
+<dd><p>Withdraws the tip.</p>
+<p class="rubric">Notes</p>
+<p>Scripting command: <code class="docutils literal notranslate"><span class="pre">withdraw</span></code>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="aunis.Aunis.atom_pick_up">
+<span class="sig-name descname"><span class="pre">atom_pick_up</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">setpoint_current</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">setpoint_bias</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">delay</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pulse</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">approach</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#aunis.Aunis.atom_pick_up" title="Link to this definition">¶</a></dt>
+<dd><p>Run the atom pick-up procedure with Tip Shaper open.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>setpoint_current</strong><span class="classifier">float</span></dt><dd><p>Stabilization current in A.</p>
+</dd>
+<dt><strong>setpoint_bias</strong><span class="classifier">float</span></dt><dd><p>Stabilization bias in V.</p>
+</dd>
+<dt><strong>delay</strong><span class="classifier">float</span></dt><dd><p>Settling time in s.</p>
+</dd>
+<dt><strong>pulse</strong><span class="classifier">float</span></dt><dd><p>Pulse voltage in V.</p>
+</dd>
+<dt><strong>approach</strong><span class="classifier">float</span></dt><dd><p>Tip displacement in m.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="aunis-bias">
+<h2>aunis.bias<a class="headerlink" href="#aunis-bias" title="Link to this heading">¶</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="aunis.aunis.BiasNamespace">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">BiasNamespace</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">client</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#aunis.aunis.BiasNamespace" title="Link to this definition">¶</a></dt>
+<dd><p>Provides access to the sample bias voltage applied across the tunneling
+junction.</p>
+<p>The bias voltage is specified in volts (V).</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="aunis.aunis.BiasNamespace.set">
+<span class="sig-name descname"><span class="pre">set</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#aunis.aunis.BiasNamespace.set" title="Link to this definition">¶</a></dt>
+<dd><p>Set the sample bias in volts.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>value</strong><span class="classifier">float</span></dt><dd><p>Absolute setpoint in V.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>Scripting command: <code class="docutils literal notranslate"><span class="pre">bias.Set</span></code>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="aunis.aunis.BiasNamespace.get">
+<span class="sig-name descname"><span class="pre">get</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#aunis.aunis.BiasNamespace.get" title="Link to this definition">¶</a></dt>
+<dd><p>Return the sample bias in volts.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt>float</dt><dd><p>Bias in V.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>Scripting command: <code class="docutils literal notranslate"><span class="pre">bias.Get</span></code>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="aunis.aunis.BiasNamespace.add">
+<span class="sig-name descname"><span class="pre">add</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#aunis.aunis.BiasNamespace.add" title="Link to this definition">¶</a></dt>
+<dd><p>Read the sample bias, add <em>value</em> and apply the result.</p>
+<p>At 100 mV, <code class="docutils literal notranslate"><span class="pre">aunis.bias.add(0.05)</span></code> sets the bias to 150 mV.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>value</strong><span class="classifier">float</span></dt><dd><p>Change in volts. A negative value decreases the sample bias.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>float</dt><dd><p>Updated bias in V.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>Scripting command: <code class="docutils literal notranslate"><span class="pre">bias.Add</span></code>.</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="aunis-current">
+<h2>aunis.current<a class="headerlink" href="#aunis-current" title="Link to this heading">¶</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="aunis.aunis.CurrentNamespace">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">CurrentNamespace</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">client</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#aunis.aunis.CurrentNamespace" title="Link to this definition">¶</a></dt>
+<dd><p>Provides access to the tunneling current setpoint of the Z-controller.</p>
+<p>The current setpoint is specified in amperes (A).</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="aunis.aunis.CurrentNamespace.set">
+<span class="sig-name descname"><span class="pre">set</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#aunis.aunis.CurrentNamespace.set" title="Link to this definition">¶</a></dt>
+<dd><p>Set the tunnelling-current setpoint in amperes.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>value</strong><span class="classifier">float</span></dt><dd><p>Absolute setpoint in A.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>Scripting command: <code class="docutils literal notranslate"><span class="pre">current.Set</span></code>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="aunis.aunis.CurrentNamespace.get">
+<span class="sig-name descname"><span class="pre">get</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#aunis.aunis.CurrentNamespace.get" title="Link to this definition">¶</a></dt>
+<dd><p>Return the current setpoint in amperes.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt>float</dt><dd><p>Current setpoint in A.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>Scripting command: <code class="docutils literal notranslate"><span class="pre">current.Get</span></code>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="aunis.aunis.CurrentNamespace.add">
+<span class="sig-name descname"><span class="pre">add</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#aunis.aunis.CurrentNamespace.add" title="Link to this definition">¶</a></dt>
+<dd><p>Read the tunnelling current setpoint, add <em>value</em> and apply the result.</p>
+<p>At 50 pA, <code class="docutils literal notranslate"><span class="pre">aunis.current.add(-10e-12)</span></code> sets the current setpoint to 40 pA.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>value</strong><span class="classifier">float</span></dt><dd><p>Change in amperes. A negative value decreases the tunnelling current setpoint.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>float</dt><dd><p>Updated current setpoint in A.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>Scripting command: <code class="docutils literal notranslate"><span class="pre">current.Add</span></code>.</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="aunis-fb">
+<h2>aunis.fb<a class="headerlink" href="#aunis-fb" title="Link to this heading">¶</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="aunis.aunis.FeedbackNamespace">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">FeedbackNamespace</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">client</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#aunis.aunis.FeedbackNamespace" title="Link to this definition">¶</a></dt>
+<dd><p>Provides access to the feedback loop of the Z-controller.</p>
+<p>The feedback loop regulates the vertical tip position to maintain the tunneling
+current at the specified setpoint.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="aunis.aunis.FeedbackNamespace.set">
+<span class="sig-name descname"><span class="pre">set</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">enabled</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#aunis.aunis.FeedbackNamespace.set" title="Link to this definition">¶</a></dt>
+<dd><p>Enable or disable the Z controller.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>enabled</strong><span class="classifier">bool | int</span></dt><dd><p>Use 1 to enable or 0 to disable.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>Scripting command: <code class="docutils literal notranslate"><span class="pre">fb.Set</span></code>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="aunis.aunis.FeedbackNamespace.get">
+<span class="sig-name descname"><span class="pre">get</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#aunis.aunis.FeedbackNamespace.get" title="Link to this definition">¶</a></dt>
+<dd><p>Return whether the Z controller is enabled.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt>bool</dt><dd><p>True when feedback is enabled.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>Scripting command: <code class="docutils literal notranslate"><span class="pre">fb.Get</span></code>.</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="aunis-scan">
+<h2>aunis.scan<a class="headerlink" href="#aunis-scan" title="Link to this heading">¶</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="aunis.aunis.ScanNamespace">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">ScanNamespace</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">client</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#aunis.aunis.ScanNamespace" title="Link to this definition">¶</a></dt>
+<dd><p>Provides access to scan frame settings and image acquisition in Nanonis.</p>
+<p>The frame center, width and height are specified in metres. The angle is
+specified in degrees. Pixel counts define the sampling of the scan area.
+The frame center is distinct from the current STM tip position.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="aunis.aunis.ScanNamespace.position_get">
+<span class="sig-name descname"><span class="pre">position_get</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#aunis.aunis.ScanNamespace.position_get" title="Link to this definition">¶</a></dt>
+<dd><p>Read the scan frame center in metres.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt>tuple[float, float]</dt><dd><p>Current center coordinates (X, Y) in metres.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>Scripting command: <code class="docutils literal notranslate"><span class="pre">scan.PositionGet</span></code>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="aunis.aunis.ScanNamespace.position_set">
+<span class="sig-name descname"><span class="pre">position_set</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#aunis.aunis.ScanNamespace.position_set" title="Link to this definition">¶</a></dt>
+<dd><p>Set the absolute position of the scan frame center.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>x</strong><span class="classifier">float</span></dt><dd><p>Absolute X coordinate of the frame center in metres.</p>
+</dd>
+<dt><strong>y</strong><span class="classifier">float</span></dt><dd><p>Absolute Y coordinate of the frame center in metres.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>Scripting command: <code class="docutils literal notranslate"><span class="pre">scan.PositionSet</span></code>.
+The width, height and angle are preserved.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="aunis.aunis.ScanNamespace.position_add">
+<span class="sig-name descname"><span class="pre">position_add</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dx</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dy</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#aunis.aunis.ScanNamespace.position_add" title="Link to this definition">¶</a></dt>
+<dd><p>Shift the scan frame center relative to its current position.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>dx</strong><span class="classifier">float</span></dt><dd><p>Signed change in the X coordinate in metres.</p>
+</dd>
+<dt><strong>dy</strong><span class="classifier">float</span></dt><dd><p>Signed change in the Y coordinate in metres.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>tuple[float, float]</dt><dd><p>Target center (X + dx, Y + dy) in metres. Use position_get() for
+readback.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>Scripting command: <code class="docutils literal notranslate"><span class="pre">scan.PositionAdd</span></code>.
+Offsets are applied along X and Y, independently of the scan angle.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="aunis.aunis.ScanNamespace.size_get">
+<span class="sig-name descname"><span class="pre">size_get</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#aunis.aunis.ScanNamespace.size_get" title="Link to this definition">¶</a></dt>
+<dd><p>Read the physical dimensions of the scan frame.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt>tuple[float, float]</dt><dd><p>Width and height in metres, in that order.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>Scripting command: <code class="docutils literal notranslate"><span class="pre">scan.SizeGet</span></code>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="aunis.aunis.ScanNamespace.size_set">
+<span class="sig-name descname"><span class="pre">size_set</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">width</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">height</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#aunis.aunis.ScanNamespace.size_set" title="Link to this definition">¶</a></dt>
+<dd><p>Set the width and height of the scan frame in metres.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>width</strong><span class="classifier">float</span></dt><dd><p>Positive frame width in metres.</p>
+</dd>
+<dt><strong>height</strong><span class="classifier">float</span></dt><dd><p>Positive frame height in metres.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>Scripting command: <code class="docutils literal notranslate"><span class="pre">scan.SizeSet</span></code>.
+The center and angle are preserved.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="aunis.aunis.ScanNamespace.angle_get">
+<span class="sig-name descname"><span class="pre">angle_get</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#aunis.aunis.ScanNamespace.angle_get" title="Link to this definition">¶</a></dt>
+<dd><p>Read the orientation of the scan frame.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt>float</dt><dd><p>Frame angle in degrees. Positive angles are clockwise.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>Scripting command: <code class="docutils literal notranslate"><span class="pre">scan.AngleGet</span></code>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="aunis.aunis.ScanNamespace.angle_set">
+<span class="sig-name descname"><span class="pre">angle_set</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">angle</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#aunis.aunis.ScanNamespace.angle_set" title="Link to this definition">¶</a></dt>
+<dd><p>Set the absolute rotation angle of the scan frame.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>angle</strong><span class="classifier">float</span></dt><dd><p>Absolute frame angle in degrees. Positive angles are clockwise.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>Scripting command: <code class="docutils literal notranslate"><span class="pre">scan.AngleSet</span></code>.
+The center and dimensions are preserved.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="aunis.aunis.ScanNamespace.pixels_get">
+<span class="sig-name descname"><span class="pre">pixels_get</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#aunis.aunis.ScanNamespace.pixels_get" title="Link to this definition">¶</a></dt>
+<dd><p>Read the scan resolution.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt>tuple[int, int]</dt><dd><p>Pixels per line and number of scan lines, in that order.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>Scripting command: <code class="docutils literal notranslate"><span class="pre">scan.PixelsGet</span></code>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="aunis.aunis.ScanNamespace.pixels_set">
+<span class="sig-name descname"><span class="pre">pixels_set</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">pixels</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lines</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#aunis.aunis.ScanNamespace.pixels_set" title="Link to this definition">¶</a></dt>
+<dd><p>Set the pixels per line and number of scan lines.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>pixels</strong><span class="classifier">int</span></dt><dd><p>Positive number of pixels per scan line.</p>
+</dd>
+<dt><strong>lines</strong><span class="classifier">int</span></dt><dd><p>Positive number of scan lines.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>Scripting command: <code class="docutils literal notranslate"><span class="pre">scan.PixelsSet</span></code>.
+Recorded channels are preserved. Nanonis rounds pixels per line to a multiple
+of 16. Use pixels_get() to read back the applied resolution.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="aunis.aunis.ScanNamespace.start">
+<span class="sig-name descname"><span class="pre">start</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#aunis.aunis.ScanNamespace.start" title="Link to this definition">¶</a></dt>
+<dd><p>Start a scan using the registry defaults.</p>
+<p class="rubric">Notes</p>
+<p>Scripting command: <code class="docutils literal notranslate"><span class="pre">scan.Start</span></code>. Use scan.wait() to wait for completion.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="aunis.aunis.ScanNamespace.wait">
+<span class="sig-name descname"><span class="pre">wait</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#aunis.aunis.ScanNamespace.wait" title="Link to this definition">¶</a></dt>
+<dd><p>Wait until the current scan has finished.</p>
+<p class="rubric">Notes</p>
+<p>Scripting command: <code class="docutils literal notranslate"><span class="pre">scan.Wait</span></code>.</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="aunis-xy">
+<h2>aunis.xy<a class="headerlink" href="#aunis-xy" title="Link to this heading">¶</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="aunis.aunis.XYNamespace">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">XYNamespace</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">client</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#aunis.aunis.XYNamespace" title="Link to this definition">¶</a></dt>
+<dd><p>Provides access to the lateral position of the STM tip.</p>
+<p>The tip position is specified by its X and Y coordinates in metres (m).</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="aunis.aunis.XYNamespace.get">
+<span class="sig-name descname"><span class="pre">get</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#aunis.aunis.XYNamespace.get" title="Link to this definition">¶</a></dt>
+<dd><p>Return the current lateral tip position in metres.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt>tuple[float, float]</dt><dd><p>Lateral tip coordinates (X, Y) in metres.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>Scripting command: <code class="docutils literal notranslate"><span class="pre">xy.Get</span></code>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="aunis.aunis.XYNamespace.set">
+<span class="sig-name descname"><span class="pre">set</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#aunis.aunis.XYNamespace.set" title="Link to this definition">¶</a></dt>
+<dd><p>Move the tip to absolute X and Y coordinates in metres.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>x</strong><span class="classifier">float</span></dt><dd><p>Absolute X coordinate of the tip in metres.</p>
+</dd>
+<dt><strong>y</strong><span class="classifier">float</span></dt><dd><p>Absolute Y coordinate of the tip in metres.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>Scripting command: <code class="docutils literal notranslate"><span class="pre">xy.Set</span></code>.</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="aunis-x">
+<h2>aunis.x<a class="headerlink" href="#aunis-x" title="Link to this heading">¶</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="aunis.aunis.XNamespace">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">XNamespace</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">client</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#aunis.aunis.XNamespace" title="Link to this definition">¶</a></dt>
+<dd><p>Provides functionality for relative displacement of the STM tip along the
+X-axis.</p>
+<p>Displacements are specified in metres (m).</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="aunis.aunis.XNamespace.add">
+<span class="sig-name descname"><span class="pre">add</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#aunis.aunis.XNamespace.add" title="Link to this definition">¶</a></dt>
+<dd><p>Add <em>value</em> to the current X coordinate of the tip. Keep Y unchanged.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>value</strong><span class="classifier">float</span></dt><dd><p>Displacement in metres. A negative value decreases X.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>tuple[float, float]</dt><dd><p>Target pair <code class="docutils literal notranslate"><span class="pre">(x</span> <span class="pre">+</span> <span class="pre">value,</span> <span class="pre">y)</span></code> in metres.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>Scripting command: <code class="docutils literal notranslate"><span class="pre">x.Add</span></code>.
+Use <code class="docutils literal notranslate"><span class="pre">aunis.xy.get()</span></code> for a separate position readback.</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="aunis-y">
+<h2>aunis.y<a class="headerlink" href="#aunis-y" title="Link to this heading">¶</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="aunis.aunis.YNamespace">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">YNamespace</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">client</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#aunis.aunis.YNamespace" title="Link to this definition">¶</a></dt>
+<dd><p>Provides functionality for relative displacement of the STM tip along the
+Y-axis.</p>
+<p>Displacements are specified in metres (m).</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="aunis.aunis.YNamespace.add">
+<span class="sig-name descname"><span class="pre">add</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#aunis.aunis.YNamespace.add" title="Link to this definition">¶</a></dt>
+<dd><p>Add <em>value</em> to the current Y coordinate of the tip. Keep X unchanged.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>value</strong><span class="classifier">float</span></dt><dd><p>Displacement in metres. A negative value decreases Y.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>tuple[float, float]</dt><dd><p>Target pair <code class="docutils literal notranslate"><span class="pre">(x,</span> <span class="pre">y</span> <span class="pre">+</span> <span class="pre">value)</span></code> in metres.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>Scripting command: <code class="docutils literal notranslate"><span class="pre">y.Add</span></code>.
+Use <code class="docutils literal notranslate"><span class="pre">aunis.xy.get()</span></code> for a separate position readback.</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="aunis-z">
+<h2>aunis.z<a class="headerlink" href="#aunis-z" title="Link to this heading">¶</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="aunis.aunis.ZNamespace">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">ZNamespace</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">client</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#aunis.aunis.ZNamespace" title="Link to this definition">¶</a></dt>
+<dd><p>Provides access to the vertical position of the STM tip.</p>
+<p>Both absolute positioning and relative displacements are supported. Positions
+and displacements are specified in metres (m).</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="aunis.aunis.ZNamespace.get">
+<span class="sig-name descname"><span class="pre">get</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#aunis.aunis.ZNamespace.get" title="Link to this definition">¶</a></dt>
+<dd><p>Return the current vertical tip position in metres.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt>float</dt><dd><p>Z coordinate of the tip in metres.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>Scripting command: <code class="docutils literal notranslate"><span class="pre">z.Get</span></code>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="aunis.aunis.ZNamespace.set">
+<span class="sig-name descname"><span class="pre">set</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#aunis.aunis.ZNamespace.set" title="Link to this definition">¶</a></dt>
+<dd><p>Move the tip to an absolute Z coordinate in metres.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>value</strong><span class="classifier">float</span></dt><dd><p>Target Z coordinate of the tip in metres.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>Scripting command: <code class="docutils literal notranslate"><span class="pre">z.Set</span></code>. Switch feedback off before direct Z motion.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="aunis.aunis.ZNamespace.add">
+<span class="sig-name descname"><span class="pre">add</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#aunis.aunis.ZNamespace.add" title="Link to this definition">¶</a></dt>
+<dd><p>Add <em>value</em> to the current Z coordinate of the tip.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>value</strong><span class="classifier">float</span></dt><dd><p>Displacement in metres. A negative value decreases Z.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>float</dt><dd><p>Target coordinate <code class="docutils literal notranslate"><span class="pre">z</span> <span class="pre">+</span> <span class="pre">value</span></code> in metres.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>Scripting command: <code class="docutils literal notranslate"><span class="pre">z.Add</span></code>.
+Use <code class="docutils literal notranslate"><span class="pre">aunis.z.get()</span></code> for a separate position readback. Switch feedback off before direct Z motion.</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="aunis-bias-spec">
+<h2>aunis.bias_spec<a class="headerlink" href="#aunis-bias-spec" title="Link to this heading">¶</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="aunis.aunis.BiasSpecNamespace">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">BiasSpecNamespace</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">client</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#aunis.aunis.BiasSpecNamespace" title="Link to this definition">¶</a></dt>
+<dd><p>Provides access to the Nanonis Bias Spectroscopy module for configuring and
+acquiring bias-dependent tunneling spectra.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="aunis.aunis.BiasSpecNamespace.start">
+<span class="sig-name descname"><span class="pre">start</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#aunis.aunis.BiasSpecNamespace.start" title="Link to this definition">¶</a></dt>
+<dd><p>Performs bias spectroscopy.</p>
+<p class="rubric">Notes</p>
+<p>Scripting command: <code class="docutils literal notranslate"><span class="pre">biasSpec.Start</span></code>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="aunis.aunis.BiasSpecNamespace.limits_get">
+<span class="sig-name descname"><span class="pre">limits_get</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#aunis.aunis.BiasSpecNamespace.limits_get" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the start and end values for bias spectroscopy.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt>Any</dt><dd><p>Start and end voltages in V.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>Scripting command: <code class="docutils literal notranslate"><span class="pre">biasSpec.LimitsGet</span></code>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="aunis.aunis.BiasSpecNamespace.limits_set">
+<span class="sig-name descname"><span class="pre">limits_set</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">start</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">end</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#aunis.aunis.BiasSpecNamespace.limits_set" title="Link to this definition">¶</a></dt>
+<dd><p>Sets the start and end values for bias spectroscopy to start and end respectively.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>start</strong><span class="classifier">float</span></dt><dd><p>Start bias in V.</p>
+</dd>
+<dt><strong>end</strong><span class="classifier">float</span></dt><dd><p>End bias in V.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>Scripting command: <code class="docutils literal notranslate"><span class="pre">biasSpec.LimitsSet</span></code>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="aunis.aunis.BiasSpecNamespace.sweeps_set">
+<span class="sig-name descname"><span class="pre">sweeps_set</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sweeps</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#aunis.aunis.BiasSpecNamespace.sweeps_set" title="Link to this definition">¶</a></dt>
+<dd><p>Sets the number of sweeps for bias spectroscopy to number.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>sweeps</strong><span class="classifier">int</span></dt><dd><p>Number of sweeps.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>Scripting command: <code class="docutils literal notranslate"><span class="pre">biasSpec.SweepsSet</span></code>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="aunis.aunis.BiasSpecNamespace.points_set">
+<span class="sig-name descname"><span class="pre">points_set</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">points</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#aunis.aunis.BiasSpecNamespace.points_set" title="Link to this definition">¶</a></dt>
+<dd><p>Sets the number of points for bias spectroscopy to number.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>points</strong><span class="classifier">int</span></dt><dd><p>Number of data points.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>Scripting command: <code class="docutils literal notranslate"><span class="pre">biasSpec.PointsSet</span></code>.</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="aunis-lockin">
+<h2>aunis.lockin<a class="headerlink" href="#aunis-lockin" title="Link to this heading">¶</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="aunis.aunis.LockInNamespace">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">LockInNamespace</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">client</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#aunis.aunis.LockInNamespace" title="Link to this definition">¶</a></dt>
+<dd><p>Provides access to the Nanonis Lock-In module.</p>
+<p>Available settings include modulation frequency, amplitude and status, as well
+as the demodulator phase.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="aunis.aunis.LockInNamespace.phase_set">
+<span class="sig-name descname"><span class="pre">phase_set</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">phase</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#aunis.aunis.LockInNamespace.phase_set" title="Link to this definition">¶</a></dt>
+<dd><p>Sets the phase of the Lock-In (demod. number 1) to phase.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>phase</strong><span class="classifier">float</span></dt><dd><p>Phase in degrees.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>Scripting command: <code class="docutils literal notranslate"><span class="pre">lockin.PhaseSet</span></code>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="aunis.aunis.LockInNamespace.phase_get">
+<span class="sig-name descname"><span class="pre">phase_get</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#aunis.aunis.LockInNamespace.phase_get" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the phase of the Lock-In (demod. number 1).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt>float</dt><dd><p>Lock-in phase in degrees.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>Scripting command: <code class="docutils literal notranslate"><span class="pre">lockin.PhaseGet</span></code>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="aunis.aunis.LockInNamespace.ampl_set">
+<span class="sig-name descname"><span class="pre">ampl_set</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">amplitude</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#aunis.aunis.LockInNamespace.ampl_set" title="Link to this definition">¶</a></dt>
+<dd><p>Sets the amplitude of the Lock-In (demod. number 1) to amplitude.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>amplitude</strong><span class="classifier">float</span></dt><dd><p>Modulation amplitude in V.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>Scripting command: <code class="docutils literal notranslate"><span class="pre">lockin.AmplSet</span></code>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="aunis.aunis.LockInNamespace.ampl_get">
+<span class="sig-name descname"><span class="pre">ampl_get</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#aunis.aunis.LockInNamespace.ampl_get" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the amplitude of the Lock-In (demod. number 1).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt>float</dt><dd><p>Modulation amplitude in V.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>Scripting command: <code class="docutils literal notranslate"><span class="pre">lockin.AmplGet</span></code>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="aunis.aunis.LockInNamespace.freq_set">
+<span class="sig-name descname"><span class="pre">freq_set</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">frequency</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#aunis.aunis.LockInNamespace.freq_set" title="Link to this definition">¶</a></dt>
+<dd><p>Sets the frequency of the Lock-In (demod. number 1) to frequency.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>frequency</strong><span class="classifier">float</span></dt><dd><p>Frequency in Hz.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>Scripting command: <code class="docutils literal notranslate"><span class="pre">lockin.FreqSet</span></code>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="aunis.aunis.LockInNamespace.freq_get">
+<span class="sig-name descname"><span class="pre">freq_get</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#aunis.aunis.LockInNamespace.freq_get" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the frequency of the Lock-In (demod. number 1).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt>float</dt><dd><p>Modulation frequency in Hz.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>Scripting command: <code class="docutils literal notranslate"><span class="pre">lockin.FreqGet</span></code>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="aunis.aunis.LockInNamespace.mod_set">
+<span class="sig-name descname"><span class="pre">mod_set</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">enabled</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#aunis.aunis.LockInNamespace.mod_set" title="Link to this definition">¶</a></dt>
+<dd><p>Sets the status of the Lock-In (demod. number 1) modulation to status.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>enabled</strong><span class="classifier">bool | int</span></dt><dd><p>Use 1 to enable or 0 to disable.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>Scripting command: <code class="docutils literal notranslate"><span class="pre">lockin.ModSet</span></code>.</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="aunis-atomtrack">
+<h2>aunis.atomtrack<a class="headerlink" href="#aunis-atomtrack" title="Link to this heading">¶</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="aunis.aunis.AtomTrackNamespace">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">AtomTrackNamespace</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">client</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#aunis.aunis.AtomTrackNamespace" title="Link to this definition">¶</a></dt>
+<dd><p>Provides access to the Nanonis Atom Tracking module for tracking individual
+surface features and measuring lateral drift.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="aunis.aunis.AtomTrackNamespace.mod_set">
+<span class="sig-name descname"><span class="pre">mod_set</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">enabled</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#aunis.aunis.AtomTrackNamespace.mod_set" title="Link to this definition">¶</a></dt>
+<dd><p>Turns atom tracking modulation on/off.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>enabled</strong><span class="classifier">bool | int</span></dt><dd><p>Use 1 to enable or 0 to disable.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>Scripting command: <code class="docutils literal notranslate"><span class="pre">atomtrack.ModSet</span></code>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="aunis.aunis.AtomTrackNamespace.ctrl_set">
+<span class="sig-name descname"><span class="pre">ctrl_set</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">enabled</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#aunis.aunis.AtomTrackNamespace.ctrl_set" title="Link to this definition">¶</a></dt>
+<dd><p>Turns atom tracking controller on/off.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>enabled</strong><span class="classifier">bool | int</span></dt><dd><p>Use 1 to enable or 0 to disable.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>Scripting command: <code class="docutils literal notranslate"><span class="pre">atomtrack.CtrlSet</span></code>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="aunis.aunis.AtomTrackNamespace.drift_meas_set">
+<span class="sig-name descname"><span class="pre">drift_meas_set</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">enabled</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#aunis.aunis.AtomTrackNamespace.drift_meas_set" title="Link to this definition">¶</a></dt>
+<dd><p>Turns atom tracking drift measurement on/off.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>enabled</strong><span class="classifier">bool | int</span></dt><dd><p>Use 1 to enable or 0 to disable.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>Scripting command: <code class="docutils literal notranslate"><span class="pre">atomtrack.DriftMeasSet</span></code>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="aunis.aunis.AtomTrackNamespace.drift_comp">
+<span class="sig-name descname"><span class="pre">drift_comp</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#aunis.aunis.AtomTrackNamespace.drift_comp" title="Link to this definition">¶</a></dt>
+<dd><p>Applies the drift measurement to the drift compensation.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt>Any</dt><dd><p>Values returned by the drift compensation command.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>Scripting command: <code class="docutils literal notranslate"><span class="pre">atomtrack.DriftComp</span></code>.</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="aunis-drift">
+<h2>aunis.drift<a class="headerlink" href="#aunis-drift" title="Link to this heading">¶</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="aunis.aunis.DriftNamespace">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">DriftNamespace</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">client</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#aunis.aunis.DriftNamespace" title="Link to this definition">¶</a></dt>
+<dd><p>Provides access to the drift compensation settings of the piezoelectric scanner.</p>
+<p>These include compensation velocities along the X-, Y- and Z-axes.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="aunis.aunis.DriftNamespace.get">
+<span class="sig-name descname"><span class="pre">get</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#aunis.aunis.DriftNamespace.get" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the status and drift compensation values for x-, y- and z-direction.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt>Any</dt><dd><p>Drift status and compensation settings, including velocities in m/s.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>Scripting command: <code class="docutils literal notranslate"><span class="pre">drift.Get</span></code>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="aunis.aunis.DriftNamespace.set">
+<span class="sig-name descname"><span class="pre">set</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">enabled</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">vx</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">vy</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">vz</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#aunis.aunis.DriftNamespace.set" title="Link to this definition">¶</a></dt>
+<dd><p>Sets the values for the drift compensation in x-, y- and z-direction.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>enabled</strong><span class="classifier">bool | int</span></dt><dd><p>Use 1 to enable or 0 to disable.</p>
+</dd>
+<dt><strong>vx</strong><span class="classifier">float</span></dt><dd><p>X drift velocity in m/s.</p>
+</dd>
+<dt><strong>vy</strong><span class="classifier">float</span></dt><dd><p>Y drift velocity in m/s.</p>
+</dd>
+<dt><strong>vz</strong><span class="classifier">float</span></dt><dd><p>Z drift velocity in m/s.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>Scripting command: <code class="docutils literal notranslate"><span class="pre">drift.Set</span></code>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="aunis.aunis.DriftNamespace.correct_z">
+<span class="sig-name descname"><span class="pre">correct_z</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">duration</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#aunis.aunis.DriftNamespace.correct_z" title="Link to this definition">¶</a></dt>
+<dd><p>Estimates and corrects the drift in z-direction by measuring drift for time seconds.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>duration</strong><span class="classifier">int</span></dt><dd><p>Whole seconds. The command uses an unsigned integer.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>Any</dt><dd><p>Values returned when enabling the corrected drift compensation.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>Scripting command: <code class="docutils literal notranslate"><span class="pre">drift.correctZ</span></code>.</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="commands-and-results">
+<h2>Commands and results<a class="headerlink" href="#commands-and-results" title="Link to this heading">¶</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="aunis.CommandCall">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">CommandCall</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">arguments</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">()</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#aunis.CommandCall" title="Link to this definition">¶</a></dt>
+<dd><p>A fully prepared command ready for execution.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="aunis.CommandResult">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">CommandResult</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">command</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">response</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">values</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">()</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#aunis.CommandResult" title="Link to this definition">¶</a></dt>
+<dd><p>Normalized result returned by any Aunis command.</p>
+<dl class="py property">
+<dt class="sig sig-object py" id="aunis.CommandResult.value">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">value</span></span><a class="headerlink" href="#aunis.CommandResult.value" title="Link to this definition">¶</a></dt>
+<dd><p>Return the only value directly, otherwise return all values.</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="exceptions">
+<h2>Exceptions<a class="headerlink" href="#exceptions" title="Link to this heading">¶</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="aunis.AunisError">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">AunisError</span></span><a class="headerlink" href="#aunis.AunisError" title="Link to this definition">¶</a></dt>
+<dd><p>Base class for all Aunis errors.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="aunis.ConnectionError">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">ConnectionError</span></span><a class="headerlink" href="#aunis.ConnectionError" title="Link to this definition">¶</a></dt>
+<dd><p>Raised when a connection cannot be established or is unavailable.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="aunis.UnknownCommandError">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">UnknownCommandError</span></span><a class="headerlink" href="#aunis.UnknownCommandError" title="Link to this definition">¶</a></dt>
+<dd><p>Raised when a command is not registered.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="aunis.CommandArgumentError">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">CommandArgumentError</span></span><a class="headerlink" href="#aunis.CommandArgumentError" title="Link to this definition">¶</a></dt>
+<dd><p>Raised when command arguments are invalid.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="aunis.CommandExecutionError">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">CommandExecutionError</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">command</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">error</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#aunis.CommandExecutionError" title="Link to this definition">¶</a></dt>
+<dd><p>Raised when a device reports a command error.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="aunis.ScriptSyntaxError">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">ScriptSyntaxError</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">errors</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#aunis.ScriptSyntaxError" title="Link to this definition">¶</a></dt>
+<dd><p>Raised when a text script is syntactically invalid.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="aunis.ScriptCancelled">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">ScriptCancelled</span></span><a class="headerlink" href="#aunis.ScriptCancelled" title="Link to this definition">¶</a></dt>
+<dd><p>Raised when script execution is cancelled.</p>
+</dd></dl>
+
+</section>
+</section>
+
+
+<div class="turn"><a href="python.html">← Python API</a></div>
+</main>
+<aside class="right"><ul>
+<li><a class="reference internal" href="#">API reference</a><ul>
+<li><a class="reference internal" href="#client">Client</a><ul>
+<li><a class="reference internal" href="#aunis.Aunis"><code class="docutils literal notranslate"><span class="pre">Aunis</span></code></a><ul>
+<li><a class="reference internal" href="#aunis.Aunis.connected"><code class="docutils literal notranslate"><span class="pre">Aunis.connected</span></code></a></li>
+<li><a class="reference internal" href="#aunis.Aunis.commands"><code class="docutils literal notranslate"><span class="pre">Aunis.commands</span></code></a></li>
+<li><a class="reference internal" href="#aunis.Aunis.nanonis"><code class="docutils literal notranslate"><span class="pre">Aunis.nanonis</span></code></a></li>
+<li><a class="reference internal" href="#aunis.Aunis.host"><code class="docutils literal notranslate"><span class="pre">Aunis.host</span></code></a></li>
+<li><a class="reference internal" href="#aunis.Aunis.port"><code class="docutils literal notranslate"><span class="pre">Aunis.port</span></code></a></li>
+<li><a class="reference internal" href="#aunis.Aunis.connect"><code class="docutils literal notranslate"><span class="pre">Aunis.connect()</span></code></a></li>
+<li><a class="reference internal" href="#aunis.Aunis.disconnect"><code class="docutils literal notranslate"><span class="pre">Aunis.disconnect()</span></code></a></li>
+<li><a class="reference internal" href="#aunis.Aunis.call"><code class="docutils literal notranslate"><span class="pre">Aunis.call()</span></code></a></li>
+<li><a class="reference internal" href="#aunis.Aunis.parse_script"><code class="docutils literal notranslate"><span class="pre">Aunis.parse_script()</span></code></a></li>
+<li><a class="reference internal" href="#aunis.Aunis.run_script"><code class="docutils literal notranslate"><span class="pre">Aunis.run_script()</span></code></a></li>
+<li><a class="reference internal" href="#aunis.Aunis.wait"><code class="docutils literal notranslate"><span class="pre">Aunis.wait()</span></code></a></li>
+<li><a class="reference internal" href="#aunis.Aunis.withdraw"><code class="docutils literal notranslate"><span class="pre">Aunis.withdraw()</span></code></a></li>
+<li><a class="reference internal" href="#aunis.Aunis.atom_pick_up"><code class="docutils literal notranslate"><span class="pre">Aunis.atom_pick_up()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a class="reference internal" href="#aunis-bias">aunis.bias</a><ul>
+<li><a class="reference internal" href="#aunis.aunis.BiasNamespace"><code class="docutils literal notranslate"><span class="pre">BiasNamespace</span></code></a><ul>
+<li><a class="reference internal" href="#aunis.aunis.BiasNamespace.set"><code class="docutils literal notranslate"><span class="pre">BiasNamespace.set()</span></code></a></li>
+<li><a class="reference internal" href="#aunis.aunis.BiasNamespace.get"><code class="docutils literal notranslate"><span class="pre">BiasNamespace.get()</span></code></a></li>
+<li><a class="reference internal" href="#aunis.aunis.BiasNamespace.add"><code class="docutils literal notranslate"><span class="pre">BiasNamespace.add()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a class="reference internal" href="#aunis-current">aunis.current</a><ul>
+<li><a class="reference internal" href="#aunis.aunis.CurrentNamespace"><code class="docutils literal notranslate"><span class="pre">CurrentNamespace</span></code></a><ul>
+<li><a class="reference internal" href="#aunis.aunis.CurrentNamespace.set"><code class="docutils literal notranslate"><span class="pre">CurrentNamespace.set()</span></code></a></li>
+<li><a class="reference internal" href="#aunis.aunis.CurrentNamespace.get"><code class="docutils literal notranslate"><span class="pre">CurrentNamespace.get()</span></code></a></li>
+<li><a class="reference internal" href="#aunis.aunis.CurrentNamespace.add"><code class="docutils literal notranslate"><span class="pre">CurrentNamespace.add()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a class="reference internal" href="#aunis-fb">aunis.fb</a><ul>
+<li><a class="reference internal" href="#aunis.aunis.FeedbackNamespace"><code class="docutils literal notranslate"><span class="pre">FeedbackNamespace</span></code></a><ul>
+<li><a class="reference internal" href="#aunis.aunis.FeedbackNamespace.set"><code class="docutils literal notranslate"><span class="pre">FeedbackNamespace.set()</span></code></a></li>
+<li><a class="reference internal" href="#aunis.aunis.FeedbackNamespace.get"><code class="docutils literal notranslate"><span class="pre">FeedbackNamespace.get()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a class="reference internal" href="#aunis-scan">aunis.scan</a><ul>
+<li><a class="reference internal" href="#aunis.aunis.ScanNamespace"><code class="docutils literal notranslate"><span class="pre">ScanNamespace</span></code></a><ul>
+<li><a class="reference internal" href="#aunis.aunis.ScanNamespace.position_get"><code class="docutils literal notranslate"><span class="pre">ScanNamespace.position_get()</span></code></a></li>
+<li><a class="reference internal" href="#aunis.aunis.ScanNamespace.position_set"><code class="docutils literal notranslate"><span class="pre">ScanNamespace.position_set()</span></code></a></li>
+<li><a class="reference internal" href="#aunis.aunis.ScanNamespace.position_add"><code class="docutils literal notranslate"><span class="pre">ScanNamespace.position_add()</span></code></a></li>
+<li><a class="reference internal" href="#aunis.aunis.ScanNamespace.size_get"><code class="docutils literal notranslate"><span class="pre">ScanNamespace.size_get()</span></code></a></li>
+<li><a class="reference internal" href="#aunis.aunis.ScanNamespace.size_set"><code class="docutils literal notranslate"><span class="pre">ScanNamespace.size_set()</span></code></a></li>
+<li><a class="reference internal" href="#aunis.aunis.ScanNamespace.angle_get"><code class="docutils literal notranslate"><span class="pre">ScanNamespace.angle_get()</span></code></a></li>
+<li><a class="reference internal" href="#aunis.aunis.ScanNamespace.angle_set"><code class="docutils literal notranslate"><span class="pre">ScanNamespace.angle_set()</span></code></a></li>
+<li><a class="reference internal" href="#aunis.aunis.ScanNamespace.pixels_get"><code class="docutils literal notranslate"><span class="pre">ScanNamespace.pixels_get()</span></code></a></li>
+<li><a class="reference internal" href="#aunis.aunis.ScanNamespace.pixels_set"><code class="docutils literal notranslate"><span class="pre">ScanNamespace.pixels_set()</span></code></a></li>
+<li><a class="reference internal" href="#aunis.aunis.ScanNamespace.start"><code class="docutils literal notranslate"><span class="pre">ScanNamespace.start()</span></code></a></li>
+<li><a class="reference internal" href="#aunis.aunis.ScanNamespace.wait"><code class="docutils literal notranslate"><span class="pre">ScanNamespace.wait()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a class="reference internal" href="#aunis-xy">aunis.xy</a><ul>
+<li><a class="reference internal" href="#aunis.aunis.XYNamespace"><code class="docutils literal notranslate"><span class="pre">XYNamespace</span></code></a><ul>
+<li><a class="reference internal" href="#aunis.aunis.XYNamespace.get"><code class="docutils literal notranslate"><span class="pre">XYNamespace.get()</span></code></a></li>
+<li><a class="reference internal" href="#aunis.aunis.XYNamespace.set"><code class="docutils literal notranslate"><span class="pre">XYNamespace.set()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a class="reference internal" href="#aunis-x">aunis.x</a><ul>
+<li><a class="reference internal" href="#aunis.aunis.XNamespace"><code class="docutils literal notranslate"><span class="pre">XNamespace</span></code></a><ul>
+<li><a class="reference internal" href="#aunis.aunis.XNamespace.add"><code class="docutils literal notranslate"><span class="pre">XNamespace.add()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a class="reference internal" href="#aunis-y">aunis.y</a><ul>
+<li><a class="reference internal" href="#aunis.aunis.YNamespace"><code class="docutils literal notranslate"><span class="pre">YNamespace</span></code></a><ul>
+<li><a class="reference internal" href="#aunis.aunis.YNamespace.add"><code class="docutils literal notranslate"><span class="pre">YNamespace.add()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a class="reference internal" href="#aunis-z">aunis.z</a><ul>
+<li><a class="reference internal" href="#aunis.aunis.ZNamespace"><code class="docutils literal notranslate"><span class="pre">ZNamespace</span></code></a><ul>
+<li><a class="reference internal" href="#aunis.aunis.ZNamespace.get"><code class="docutils literal notranslate"><span class="pre">ZNamespace.get()</span></code></a></li>
+<li><a class="reference internal" href="#aunis.aunis.ZNamespace.set"><code class="docutils literal notranslate"><span class="pre">ZNamespace.set()</span></code></a></li>
+<li><a class="reference internal" href="#aunis.aunis.ZNamespace.add"><code class="docutils literal notranslate"><span class="pre">ZNamespace.add()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a class="reference internal" href="#aunis-bias-spec">aunis.bias_spec</a><ul>
+<li><a class="reference internal" href="#aunis.aunis.BiasSpecNamespace"><code class="docutils literal notranslate"><span class="pre">BiasSpecNamespace</span></code></a><ul>
+<li><a class="reference internal" href="#aunis.aunis.BiasSpecNamespace.start"><code class="docutils literal notranslate"><span class="pre">BiasSpecNamespace.start()</span></code></a></li>
+<li><a class="reference internal" href="#aunis.aunis.BiasSpecNamespace.limits_get"><code class="docutils literal notranslate"><span class="pre">BiasSpecNamespace.limits_get()</span></code></a></li>
+<li><a class="reference internal" href="#aunis.aunis.BiasSpecNamespace.limits_set"><code class="docutils literal notranslate"><span class="pre">BiasSpecNamespace.limits_set()</span></code></a></li>
+<li><a class="reference internal" href="#aunis.aunis.BiasSpecNamespace.sweeps_set"><code class="docutils literal notranslate"><span class="pre">BiasSpecNamespace.sweeps_set()</span></code></a></li>
+<li><a class="reference internal" href="#aunis.aunis.BiasSpecNamespace.points_set"><code class="docutils literal notranslate"><span class="pre">BiasSpecNamespace.points_set()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a class="reference internal" href="#aunis-lockin">aunis.lockin</a><ul>
+<li><a class="reference internal" href="#aunis.aunis.LockInNamespace"><code class="docutils literal notranslate"><span class="pre">LockInNamespace</span></code></a><ul>
+<li><a class="reference internal" href="#aunis.aunis.LockInNamespace.phase_set"><code class="docutils literal notranslate"><span class="pre">LockInNamespace.phase_set()</span></code></a></li>
+<li><a class="reference internal" href="#aunis.aunis.LockInNamespace.phase_get"><code class="docutils literal notranslate"><span class="pre">LockInNamespace.phase_get()</span></code></a></li>
+<li><a class="reference internal" href="#aunis.aunis.LockInNamespace.ampl_set"><code class="docutils literal notranslate"><span class="pre">LockInNamespace.ampl_set()</span></code></a></li>
+<li><a class="reference internal" href="#aunis.aunis.LockInNamespace.ampl_get"><code class="docutils literal notranslate"><span class="pre">LockInNamespace.ampl_get()</span></code></a></li>
+<li><a class="reference internal" href="#aunis.aunis.LockInNamespace.freq_set"><code class="docutils literal notranslate"><span class="pre">LockInNamespace.freq_set()</span></code></a></li>
+<li><a class="reference internal" href="#aunis.aunis.LockInNamespace.freq_get"><code class="docutils literal notranslate"><span class="pre">LockInNamespace.freq_get()</span></code></a></li>
+<li><a class="reference internal" href="#aunis.aunis.LockInNamespace.mod_set"><code class="docutils literal notranslate"><span class="pre">LockInNamespace.mod_set()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a class="reference internal" href="#aunis-atomtrack">aunis.atomtrack</a><ul>
+<li><a class="reference internal" href="#aunis.aunis.AtomTrackNamespace"><code class="docutils literal notranslate"><span class="pre">AtomTrackNamespace</span></code></a><ul>
+<li><a class="reference internal" href="#aunis.aunis.AtomTrackNamespace.mod_set"><code class="docutils literal notranslate"><span class="pre">AtomTrackNamespace.mod_set()</span></code></a></li>
+<li><a class="reference internal" href="#aunis.aunis.AtomTrackNamespace.ctrl_set"><code class="docutils literal notranslate"><span class="pre">AtomTrackNamespace.ctrl_set()</span></code></a></li>
+<li><a class="reference internal" href="#aunis.aunis.AtomTrackNamespace.drift_meas_set"><code class="docutils literal notranslate"><span class="pre">AtomTrackNamespace.drift_meas_set()</span></code></a></li>
+<li><a class="reference internal" href="#aunis.aunis.AtomTrackNamespace.drift_comp"><code class="docutils literal notranslate"><span class="pre">AtomTrackNamespace.drift_comp()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a class="reference internal" href="#aunis-drift">aunis.drift</a><ul>
+<li><a class="reference internal" href="#aunis.aunis.DriftNamespace"><code class="docutils literal notranslate"><span class="pre">DriftNamespace</span></code></a><ul>
+<li><a class="reference internal" href="#aunis.aunis.DriftNamespace.get"><code class="docutils literal notranslate"><span class="pre">DriftNamespace.get()</span></code></a></li>
+<li><a class="reference internal" href="#aunis.aunis.DriftNamespace.set"><code class="docutils literal notranslate"><span class="pre">DriftNamespace.set()</span></code></a></li>
+<li><a class="reference internal" href="#aunis.aunis.DriftNamespace.correct_z"><code class="docutils literal notranslate"><span class="pre">DriftNamespace.correct_z()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a class="reference internal" href="#commands-and-results">Commands and results</a><ul>
+<li><a class="reference internal" href="#aunis.CommandCall"><code class="docutils literal notranslate"><span class="pre">CommandCall</span></code></a></li>
+<li><a class="reference internal" href="#aunis.CommandResult"><code class="docutils literal notranslate"><span class="pre">CommandResult</span></code></a><ul>
+<li><a class="reference internal" href="#aunis.CommandResult.value"><code class="docutils literal notranslate"><span class="pre">CommandResult.value</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a class="reference internal" href="#exceptions">Exceptions</a><ul>
+<li><a class="reference internal" href="#aunis.AunisError"><code class="docutils literal notranslate"><span class="pre">AunisError</span></code></a></li>
+<li><a class="reference internal" href="#aunis.ConnectionError"><code class="docutils literal notranslate"><span class="pre">ConnectionError</span></code></a></li>
+<li><a class="reference internal" href="#aunis.UnknownCommandError"><code class="docutils literal notranslate"><span class="pre">UnknownCommandError</span></code></a></li>
+<li><a class="reference internal" href="#aunis.CommandArgumentError"><code class="docutils literal notranslate"><span class="pre">CommandArgumentError</span></code></a></li>
+<li><a class="reference internal" href="#aunis.CommandExecutionError"><code class="docutils literal notranslate"><span class="pre">CommandExecutionError</span></code></a></li>
+<li><a class="reference internal" href="#aunis.ScriptSyntaxError"><code class="docutils literal notranslate"><span class="pre">ScriptSyntaxError</span></code></a></li>
+<li><a class="reference internal" href="#aunis.ScriptCancelled"><code class="docutils literal notranslate"><span class="pre">ScriptCancelled</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</aside>
+</div>
+<footer>Aunis 1.0.0 &nbsp; · &nbsp; <a href="genindex.html">General index</a> &nbsp; · &nbsp; <a href="index.html#how-to-cite-aunis">Citation</a> · <a href="index.html#support-and-contributions">Contact</a> · <a href="https://github.com/EsatLab/Aunis">GitHub</a>
+<div>© 2027 Taner Esat · <a href="http://www.esat-lab.com/">Esat Lab</a> · <a href="https://www.fz-juelich.de/en/pgi/pgi-3">PGI-3</a> · <a href="https://www.fz-juelich.de/en">Forschungszentrum Jülich</a></div>
+</footer>
+  </body>
+</html>

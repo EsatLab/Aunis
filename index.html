@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="./">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
+
+    <title>Aunis &#8212; Aunis</title>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=649a27d8" />
+    <link rel="stylesheet" type="text/css" href="_static/basic.css?v=fb9458d3" />
+    <link rel="stylesheet" type="text/css" href="_static/site.css?v=46dd5021" />
+    <script src="_static/documentation_options.js?v=a12e3537"></script>
+    <script src="_static/doctools.js?v=9a2dae69"></script>
+    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/site.js?v=a98789dd"></script>
+    <link rel="icon" href="_static/aunis.svg"/>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Getting started" href="start.html" />
+<script>document.documentElement.dataset.mode=localStorage.getItem('aunis-mode')||'light'</script>
+
+  </head><body>
+<header><div class="top">
+<a class="brand" href="#"><img src="_static/aunis.svg" alt="">Aunis <small>1.0.0</small></a>
+<nav><a href="start.html" >Getting started</a><a href="gui.html" >Graphical interface</a><a href="scripting.html" >Scripting</a><a href="python.html" >Python API</a><a href="api.html" >API reference</a></nav>
+<form action="search.html" role="search"><input type="search" name="q" placeholder="Search docs" aria-label="Search documentation"></form>
+<button id="mode" title="Switch color theme" aria-label="Switch color theme">◐</button>
+</div></header>
+
+<div class="frame home">
+
+<main role="main">
+
+  <section id="aunis">
+<h1>Aunis<a class="headerlink" href="#aunis" title="Link to this heading">¶</a></h1>
+<div class="welcome">
+  <img src="_static/aunis.svg" width="118" alt="Aunis">
+  <div><h2>Automate scanning probe microscopy experiments.</h2>
+  <p>Control Nanonis from the graphical interface, a text script or Python.</p>
+  <p><small>Developed by the <a href="http://www.esat-lab.com/">Esat Lab</a> at the Peter Grünberg Institute for Quantum Nanoscience (PGI-3), Forschungszentrum Jülich.</small></p></div>
+</div><section id="overview">
+<h2>Overview<a class="headerlink" href="#overview" title="Link to this heading">¶</a></h2>
+<p>Aunis is a scripting and automation framework for Nanonis™-based scanning probe microscopy experiments. It is built around the nanonis_spm Python library and provides convenient access to commonly used functions through both a graphical user interface and a Python API.</p>
+<p>The Aunis scripting interface is designed for quick and flexible automation. It uses a compact, easy-to-read syntax and supports variables, lists, loops, and nested loops, allowing both simple procedures and more complex sequences to be implemented efficiently.</p>
+<p>The graphical user interface and the Python API are equally supported access points to the same underlying framework. In addition to script editing and execution, the GUI provides interfaces for tasks such as tip manipulation and atom pickup. The modular structure of Aunis also makes it straightforward to add new commands and functionality.</p>
+<div class="toctree-wrapper compound">
+</div>
+<div class="toctree-wrapper compound">
+</div>
+</section>
+<p><a class="reference internal" href="start.html"><span class="doc">Getting started</span></a> · <a class="reference internal" href="gui.html"><span class="doc">Graphical interface</span></a> · <a class="reference internal" href="scripting.html"><span class="doc">Scripting</span></a> · <a class="reference internal" href="python.html"><span class="doc">Python API</span></a> · <a class="reference internal" href="api.html"><span class="doc">API reference</span></a></p>
+<a class="reference internal image-reference" href="_images/gui2.png"><img alt="Aunis graphical interface" src="_images/gui2.png" style="width: 580px;" /></a>
+<section id="key-features">
+<h2>Key features<a class="headerlink" href="#key-features" title="Link to this heading">¶</a></h2>
+<p><strong>Text Scripting Interface</strong></p>
+<ul class="simple">
+<li><p>Command names are mapped to Python functions or class methods.</p></li>
+<li><p>Supported functions can be:</p>
+<ul>
+<li><p>Provided by the Python Interface Package for Nanonis (<code class="docutils literal notranslate"><span class="pre">nanonis_spm</span></code>).</p></li>
+<li><p>Custom, self-implemented functions for more complex tasks.</p></li>
+</ul>
+</li>
+<li><p>Extensibility:</p>
+<ul>
+<li><p>New commands can be <a class="reference internal" href="scripting.html#adding-scripting-commands"><span class="std std-ref">easily added</span></a>.</p></li>
+<li><p>No prior knowledge of a programming language is required to write scripts.</p></li>
+</ul>
+</li>
+<li><p>Script execution:</p>
+<ul>
+<li><p>A syntax check is performed before script execution.</p></li>
+<li><p>Nested loops are supported for advanced automation routines.</p></li>
+<li><p>Scripts can iterate over lists. A <code class="docutils literal notranslate"><span class="pre">for</span></code> loop can be nested inside another <code class="docutils literal notranslate"><span class="pre">for</span></code> loop or combined with a fixed-count <code class="docutils literal notranslate"><span class="pre">loop</span></code>.</p></li>
+<li><p>Autocomplete assists you while writing scripts by suggesting available commands.</p></li>
+</ul>
+</li>
+</ul>
+<p><strong>Aunis Python API</strong></p>
+<ul class="simple">
+<li><p>The Python API provides direct programmatic access to the same commands used by the scripting interface and GUI.</p></li>
+<li><p>Commands are organized into intuitive namespaces, making them easy to discover through Python autocompletion.</p></li>
+</ul>
+</section>
+<section id="how-to-cite-aunis">
+<h2>How to cite Aunis<a class="headerlink" href="#how-to-cite-aunis" title="Link to this heading">¶</a></h2>
+<p>If you use Aunis in your scientific work, please cite the software.</p>
+<p><strong>Suggested citation</strong></p>
+<div class="highlight-bibtex notranslate"><div class="highlight"><pre><span></span><span class="nc">@software</span><span class="p">{</span><span class="nl">Aunis</span><span class="p">,</span>
+<span class="w">  </span><span class="na">title</span><span class="w">  </span><span class="p">=</span><span class="w"> </span><span class="s">{{Aunis}: A Python framework for automating</span>
+<span class="s">            {Nanonis}-based scanning probe microscopy experiments}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">author</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">{Esat, Taner}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">year</span><span class="w">   </span><span class="p">=</span><span class="w"> </span><span class="s">{2027}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">url</span><span class="w">    </span><span class="p">=</span><span class="w"> </span><span class="s">{https://github.com/EsatLab/Aunis}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="support-and-contributions">
+<h2>Support and contributions<a class="headerlink" href="#support-and-contributions" title="Link to this heading">¶</a></h2>
+<p>Questions, suggestions and contributions are welcome. If you encounter a bug
+or would like to propose a new feature, please
+<a class="reference external" href="https://github.com/EsatLab/Aunis/issues">open an issue</a> or contact Taner Esat
+at <strong>t.esat [at] fz-juelich.de</strong>.</p>
+<p>When reporting a problem, please include your Aunis version and a short
+example that reproduces the issue.</p>
+</section>
+<section id="license">
+<h2>License<a class="headerlink" href="#license" title="Link to this heading">¶</a></h2>
+<p>Aunis is licensed under the GNU General Public License v3.0
+(GPL-3.0-only). <a class="reference download internal" download="" href="_downloads/3b423627fe21976c3c06e60f78e14ae1/LICENSE"><code class="xref download docutils literal notranslate"><span class="pre">Read</span> <span class="pre">the</span> <span class="pre">full</span> <span class="pre">license</span></code></a> or
+visit the <a class="reference external" href="https://github.com/EsatLab/Aunis">GitHub repository</a>.</p>
+</section>
+</section>
+
+
+
+</main>
+
+</div>
+<footer>Aunis 1.0.0 &nbsp; · &nbsp; <a href="genindex.html">General index</a> &nbsp; · &nbsp; <a href="#how-to-cite-aunis">Citation</a> · <a href="#support-and-contributions">Contact</a> · <a href="https://github.com/EsatLab/Aunis">GitHub</a>
+<div>© 2027 Taner Esat · <a href="http://www.esat-lab.com/">Esat Lab</a> · <a href="https://www.fz-juelich.de/en/pgi/pgi-3">PGI-3</a> · <a href="https://www.fz-juelich.de/en">Forschungszentrum Jülich</a></div>
+</footer>
+  </body>
+</html>

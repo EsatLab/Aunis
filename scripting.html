@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="./">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
+
+    <title>Scripting &#8212; Aunis</title>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=649a27d8" />
+    <link rel="stylesheet" type="text/css" href="_static/basic.css?v=fb9458d3" />
+    <link rel="stylesheet" type="text/css" href="_static/site.css?v=46dd5021" />
+    <script src="_static/documentation_options.js?v=a12e3537"></script>
+    <script src="_static/doctools.js?v=9a2dae69"></script>
+    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/site.js?v=a98789dd"></script>
+    <link rel="icon" href="_static/aunis.svg"/>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Python API" href="python.html" />
+    <link rel="prev" title="Graphical interface" href="gui.html" />
+<script>document.documentElement.dataset.mode=localStorage.getItem('aunis-mode')||'light'</script>
+
+  </head><body>
+<header><div class="top">
+<a class="brand" href="index.html"><img src="_static/aunis.svg" alt="">Aunis <small>1.0.0</small></a>
+<nav><a href="start.html" >Getting started</a><a href="gui.html" >Graphical interface</a><a href="#" aria-current="page">Scripting</a><a href="python.html" >Python API</a><a href="api.html" >API reference</a></nav>
+<form action="search.html" role="search"><input type="search" name="q" placeholder="Search docs" aria-label="Search documentation"></form>
+<button id="mode" title="Switch color theme" aria-label="Switch color theme">◐</button>
+</div></header>
+
+<div class="frame ">
+
+<aside><ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="start.html">Getting started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gui.html">Graphical interface</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Scripting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="python.html">Python API</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="api.html">API reference</a></li>
+</ul>
+</aside>
+
+<main role="main">
+
+  <section id="scripting">
+<h1>Scripting<a class="headerlink" href="#scripting" title="Link to this heading">¶</a></h1>
+<p>Enter one command per line. Command names are case-sensitive. Separate arguments with spaces. Blank lines and lines beginning with <code class="docutils literal notranslate"><span class="pre">#</span></code> are ignored. Use SI units unless the command specifies otherwise. Square brackets around argument names in the reference indicate placeholders. A list definition uses literal square brackets.</p>
+<section id="commands-and-arguments">
+<h2>Commands and arguments<a class="headerlink" href="#commands-and-arguments" title="Link to this heading">¶</a></h2>
+<p>In <code class="docutils literal notranslate"><span class="pre">bias.Set</span> <span class="pre">0.1</span></code>, the first part (<code class="docutils literal notranslate"><span class="pre">bias</span></code>) identifies the group of related commands, called a namespace. The second part (<code class="docutils literal notranslate"><span class="pre">Set</span></code>) specifies the action. The argument <code class="docutils literal notranslate"><span class="pre">0.1</span></code> is the desired bias in volts.</p>
+<p>The following script sets the bias to 100 mV, increases it by 50 mV and reads back the result.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>bias.Set 0.1
+bias.Add 0.05
+bias.Get
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">Set</span></code> specifies a target. <code class="docutils literal notranslate"><span class="pre">Add</span></code> specifies how much to change the current value. Here the resulting bias is 150 mV. A negative argument decreases the value.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">xy</span></code>, <code class="docutils literal notranslate"><span class="pre">x</span></code>, <code class="docutils literal notranslate"><span class="pre">y</span></code> and <code class="docutils literal notranslate"><span class="pre">z</span></code> namespaces refer to the tip position. For example, <code class="docutils literal notranslate"><span class="pre">xy.Set</span> <span class="pre">2e-9</span> <span class="pre">3e-9</span></code> sets X to 2 nm and Y to 3 nm. Then <code class="docutils literal notranslate"><span class="pre">x.Add</span> <span class="pre">100e-12</span></code> moves the tip to X = 2.1 nm while Y stays at 3 nm. Use <code class="docutils literal notranslate"><span class="pre">z.Get</span></code> to read the vertical tip position.</p>
+</section>
+<section id="lists-and-variables">
+<h2>Lists and variables<a class="headerlink" href="#lists-and-variables" title="Link to this heading">¶</a></h2>
+<p>Define a list before using it. A <code class="docutils literal notranslate"><span class="pre">for</span></code> loop assigns each value to the loop variable in turn. Use a dollar sign to refer to its value. This sequence acquires a scan at each bias. The wait command prevents the next bias change until the scan finishes.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>list voltages [0.1, 0.2, 0.3]
+for voltage in voltages
+    bias.Set $voltage
+    scan.Start
+    scan.Wait
+end
+</pre></div>
+</div>
+</section>
+<section id="loops-and-nested-loops">
+<h2>Loops and nested loops<a class="headerlink" href="#loops-and-nested-loops" title="Link to this heading">¶</a></h2>
+<p>A <code class="docutils literal notranslate"><span class="pre">loop</span></code> block executes a fixed number of times. Nested loops are also possible. Close each block with its own <code class="docutils literal notranslate"><span class="pre">end</span></code>. Here the inner loop reads the Z position of the tip three times at each setpoint.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>list currents [50e-12, 100e-12]
+for current in currents
+    current.Set $current
+    loop 3
+        wait 1
+        z.Get
+    end
+end
+</pre></div>
+</div>
+</section>
+<section id="command-reference">
+<h2>Command reference<a class="headerlink" href="#command-reference" title="Link to this heading">¶</a></h2>
+<p>Each entry shows the scripting syntax, a concrete example and its Python equivalent for a connected client named <code class="docutils literal notranslate"><span class="pre">aunis</span></code>. The values are examples, not instrument limits.</p>
+<section id="general">
+<h3>General<a class="headerlink" href="#general" title="Link to this heading">¶</a></h3>
+<section id="wait-time">
+<h4>wait [time]<a class="headerlink" href="#wait-time" title="Link to this heading">¶</a></h4>
+<p>Waits [time] seconds before executing the next command.</p>
+<p>Arguments: Time (s) (uint32)</p>
+<p>Script: <code class="docutils literal notranslate"><span class="pre">wait</span> <span class="pre">10</span></code></p>
+<p>Python: <code class="docutils literal notranslate"><span class="pre">aunis.wait(10)</span></code></p>
+</section>
+</section>
+<section id="feedback">
+<h3>Feedback<a class="headerlink" href="#feedback" title="Link to this heading">¶</a></h3>
+<section id="fb-get">
+<h4>fb.Get<a class="headerlink" href="#fb-get" title="Link to this heading">¶</a></h4>
+<p>Returns the status of the Z-Controller.  1: Feedback loop ON 0: Feedback loop OFF</p>
+<p>Script: <code class="docutils literal notranslate"><span class="pre">fb.Get</span></code></p>
+<p>Python: <code class="docutils literal notranslate"><span class="pre">aunis.fb.get()</span></code></p>
+</section>
+<section id="fb-set-status">
+<h4>fb.Set [status]<a class="headerlink" href="#fb-set-status" title="Link to this heading">¶</a></h4>
+<p>Sets the status of the Z-Controller to [status]. [status]: 1 – Feedback loop ON [status]: 0 – Feedback loop OFF</p>
+<p>Arguments: Z-Controller status (uint32)</p>
+<p>Script: <code class="docutils literal notranslate"><span class="pre">fb.Set</span> <span class="pre">1</span></code></p>
+<p>Python: <code class="docutils literal notranslate"><span class="pre">aunis.fb.set(1)</span></code></p>
+</section>
+</section>
+<section id="bias-and-current">
+<h3>Bias and current<a class="headerlink" href="#bias-and-current" title="Link to this heading">¶</a></h3>
+<section id="bias-get">
+<h4>bias.Get<a class="headerlink" href="#bias-get" title="Link to this heading">¶</a></h4>
+<p>Returns the bias voltage in Volts.</p>
+<p>Script: <code class="docutils literal notranslate"><span class="pre">bias.Get</span></code></p>
+<p>Python: <code class="docutils literal notranslate"><span class="pre">aunis.bias.get()</span></code></p>
+</section>
+<section id="bias-set-bias-voltage">
+<h4>bias.Set [bias voltage]<a class="headerlink" href="#bias-set-bias-voltage" title="Link to this heading">¶</a></h4>
+<p>Sets the bias voltage to [bias voltage].</p>
+<p>Arguments: Bias value (V) (float32)</p>
+<p>Script: <code class="docutils literal notranslate"><span class="pre">bias.Set</span> <span class="pre">0.5</span></code></p>
+<p>Python: <code class="docutils literal notranslate"><span class="pre">aunis.bias.set(0.5)</span></code></p>
+</section>
+<section id="bias-add-change">
+<h4>bias.Add [change]<a class="headerlink" href="#bias-add-change" title="Link to this heading">¶</a></h4>
+<p>Adds [change] in volts to the present sample bias. Use a negative value to decrease it.</p>
+<p>Arguments: Bias value (V) (float32)</p>
+<p>Script: <code class="docutils literal notranslate"><span class="pre">bias.Add</span> <span class="pre">0.1</span></code></p>
+<p>Python: <code class="docutils literal notranslate"><span class="pre">aunis.bias.add(0.1)</span></code></p>
+</section>
+<section id="current-get">
+<h4>current.Get<a class="headerlink" href="#current-get" title="Link to this heading">¶</a></h4>
+<p>Returns the setpoint current in Ampere.</p>
+<p>Script: <code class="docutils literal notranslate"><span class="pre">current.Get</span></code></p>
+<p>Python: <code class="docutils literal notranslate"><span class="pre">aunis.current.get()</span></code></p>
+</section>
+<section id="current-set-current">
+<h4>current.Set [current]<a class="headerlink" href="#current-set-current" title="Link to this heading">¶</a></h4>
+<p>Sets the setpoint current to [current]</p>
+<p>Arguments: Current setpoint (A) (float32)</p>
+<p>Script: <code class="docutils literal notranslate"><span class="pre">current.Set</span> <span class="pre">200e-12</span></code></p>
+<p>Python: <code class="docutils literal notranslate"><span class="pre">aunis.current.set(200e-12)</span></code></p>
+</section>
+<section id="current-add-change">
+<h4>current.Add [change]<a class="headerlink" href="#current-add-change" title="Link to this heading">¶</a></h4>
+<p>Adds [change] in amperes to the present tunnelling current setpoint. Use a negative value to decrease it.</p>
+<p>Arguments: Current value (A) (float32)</p>
+<p>Script: <code class="docutils literal notranslate"><span class="pre">current.Add</span> <span class="pre">100e-12</span></code></p>
+<p>Python: <code class="docutils literal notranslate"><span class="pre">aunis.current.add(100e-12)</span></code></p>
+</section>
+</section>
+<section id="scan">
+<h3>Scan<a class="headerlink" href="#scan" title="Link to this heading">¶</a></h3>
+<section id="scan-start">
+<h4>scan.Start<a class="headerlink" href="#scan-start" title="Link to this heading">¶</a></h4>
+<p>Starts a new scan of an image. Note: Next command in the list is executed directly, it does not wait until the scan is finished.</p>
+<p>Script: <code class="docutils literal notranslate"><span class="pre">scan.Start</span></code></p>
+<p>Python: <code class="docutils literal notranslate"><span class="pre">aunis.scan.start()</span></code></p>
+</section>
+<section id="scan-wait">
+<h4>scan.Wait<a class="headerlink" href="#scan-wait" title="Link to this heading">¶</a></h4>
+<p>Waits until the current scan is finished. Next command in the list is not executed until the scan is finished.</p>
+<p>Script: <code class="docutils literal notranslate"><span class="pre">scan.Wait</span></code></p>
+<p>Python: <code class="docutils literal notranslate"><span class="pre">aunis.scan.wait()</span></code></p>
+</section>
+<section id="scan-positionget">
+<h4>scan.PositionGet<a class="headerlink" href="#scan-positionget" title="Link to this heading">¶</a></h4>
+<p>Returns the X and Y coordinates of the scan frame center in metres.</p>
+<p>Script: <code class="docutils literal notranslate"><span class="pre">scan.PositionGet</span></code></p>
+<p>Python: <code class="docutils literal notranslate"><span class="pre">aunis.scan.position_get()</span></code></p>
+</section>
+<section id="scan-positionset-x-y">
+<h4>scan.PositionSet [x] [y]<a class="headerlink" href="#scan-positionset-x-y" title="Link to this heading">¶</a></h4>
+<p>Sets the frame center to the absolute coordinates [x] and [y] in metres, preserving size and angle.</p>
+<p>Arguments: Center X (m) (float32), Center Y (m) (float32)</p>
+<p>Script: <code class="docutils literal notranslate"><span class="pre">scan.PositionSet</span> <span class="pre">5e-9</span> <span class="pre">-10e-9</span></code></p>
+<p>Python: <code class="docutils literal notranslate"><span class="pre">aunis.scan.position_set(5e-9,</span> <span class="pre">-10e-9)</span></code></p>
+</section>
+<section id="scan-positionadd-dx-dy">
+<h4>scan.PositionAdd [dx] [dy]<a class="headerlink" href="#scan-positionadd-dx-dy" title="Link to this heading">¶</a></h4>
+<p>Adds [dx] and [dy] in metres to the current frame center. Returns the target coordinates. Use scan.PositionGet to read back the center.</p>
+<p>Arguments: X displacement (m) (float32), Y displacement (m) (float32)</p>
+<p>Script: <code class="docutils literal notranslate"><span class="pre">scan.PositionAdd</span> <span class="pre">10e-9</span> <span class="pre">0</span></code></p>
+<p>Python: <code class="docutils literal notranslate"><span class="pre">aunis.scan.position_add(10e-9,</span> <span class="pre">0)</span></code></p>
+</section>
+<section id="scan-sizeget">
+<h4>scan.SizeGet<a class="headerlink" href="#scan-sizeget" title="Link to this heading">¶</a></h4>
+<p>Returns the width and height of the scan frame in metres.</p>
+<p>Script: <code class="docutils literal notranslate"><span class="pre">scan.SizeGet</span></code></p>
+<p>Python: <code class="docutils literal notranslate"><span class="pre">aunis.scan.size_get()</span></code></p>
+</section>
+<section id="scan-sizeset-width-height">
+<h4>scan.SizeSet [width] [height]<a class="headerlink" href="#scan-sizeset-width-height" title="Link to this heading">¶</a></h4>
+<p>Sets the frame width and height in metres. Both must be positive. The center and angle are preserved.</p>
+<p>Arguments: Width (m) (float32), Height (m) (float32)</p>
+<p>Script: <code class="docutils literal notranslate"><span class="pre">scan.SizeSet</span> <span class="pre">20e-9</span> <span class="pre">10e-9</span></code></p>
+<p>Python: <code class="docutils literal notranslate"><span class="pre">aunis.scan.size_set(20e-9,</span> <span class="pre">10e-9)</span></code></p>
+</section>
+<section id="scan-angleget">
+<h4>scan.AngleGet<a class="headerlink" href="#scan-angleget" title="Link to this heading">¶</a></h4>
+<p>Returns the frame angle in degrees. Positive angles are clockwise.</p>
+<p>Script: <code class="docutils literal notranslate"><span class="pre">scan.AngleGet</span></code></p>
+<p>Python: <code class="docutils literal notranslate"><span class="pre">aunis.scan.angle_get()</span></code></p>
+</section>
+<section id="scan-angleset-angle">
+<h4>scan.AngleSet [angle]<a class="headerlink" href="#scan-angleset-angle" title="Link to this heading">¶</a></h4>
+<p>Sets the absolute angle in degrees, preserving the center and size. Positive angles are clockwise.</p>
+<p>Arguments: Angle (deg) (float32)</p>
+<p>Script: <code class="docutils literal notranslate"><span class="pre">scan.AngleSet</span> <span class="pre">30</span></code></p>
+<p>Python: <code class="docutils literal notranslate"><span class="pre">aunis.scan.angle_set(30)</span></code></p>
+</section>
+<section id="scan-pixelsget">
+<h4>scan.PixelsGet<a class="headerlink" href="#scan-pixelsget" title="Link to this heading">¶</a></h4>
+<p>Returns the number of pixels per line followed by the number of scan lines.</p>
+<p>Script: <code class="docutils literal notranslate"><span class="pre">scan.PixelsGet</span></code></p>
+<p>Python: <code class="docutils literal notranslate"><span class="pre">aunis.scan.pixels_get()</span></code></p>
+</section>
+<section id="scan-pixelsset-pixels-lines">
+<h4>scan.PixelsSet [pixels] [lines]<a class="headerlink" href="#scan-pixelsset-pixels-lines" title="Link to this heading">¶</a></h4>
+<p>Sets the pixels per line and number of lines without changing the recorded channels. Both counts must be positive integers. Nanonis rounds pixels per line to the nearest multiple of 16.</p>
+<p>Arguments: Pixels per line (int32), Scan lines (int32)</p>
+<p>Script: <code class="docutils literal notranslate"><span class="pre">scan.PixelsSet</span> <span class="pre">256</span> <span class="pre">128</span></code></p>
+<p>Python: <code class="docutils literal notranslate"><span class="pre">aunis.scan.pixels_set(256,</span> <span class="pre">128)</span></code></p>
+</section>
+</section>
+<section id="spectroscopy-and-lock-in">
+<h3>Spectroscopy and lock-in<a class="headerlink" href="#spectroscopy-and-lock-in" title="Link to this heading">¶</a></h3>
+<section id="biasspec-start">
+<h4>biasSpec.Start<a class="headerlink" href="#biasspec-start" title="Link to this heading">¶</a></h4>
+<p>Performs bias spectroscopy.</p>
+<p>Script: <code class="docutils literal notranslate"><span class="pre">biasSpec.Start</span></code></p>
+<p>Python: <code class="docutils literal notranslate"><span class="pre">aunis.bias_spec.start()</span></code></p>
+</section>
+<section id="biasspec-limitsget">
+<h4>biasSpec.LimitsGet<a class="headerlink" href="#biasspec-limitsget" title="Link to this heading">¶</a></h4>
+<p>Returns the start and end values for bias spectroscopy.</p>
+<p>Script: <code class="docutils literal notranslate"><span class="pre">biasSpec.LimitsGet</span></code></p>
+<p>Python: <code class="docutils literal notranslate"><span class="pre">aunis.bias_spec.limits_get()</span></code></p>
+</section>
+<section id="biasspec-limitsset-start-end">
+<h4>biasSpec.LimitsSet [start] [end]<a class="headerlink" href="#biasspec-limitsset-start-end" title="Link to this heading">¶</a></h4>
+<p>Sets the start and end values for bias spectroscopy to [start] and [end] respectively.</p>
+<p>Arguments: Start value (V) (float32), End value (V) (float32)</p>
+<p>Script: <code class="docutils literal notranslate"><span class="pre">biasSpec.LimitsSet</span> <span class="pre">-250e-3</span> <span class="pre">50e-3</span></code></p>
+<p>Python: <code class="docutils literal notranslate"><span class="pre">aunis.bias_spec.limits_set(-250e-3,</span> <span class="pre">50e-3)</span></code></p>
+</section>
+<section id="biasspec-sweepsset-number">
+<h4>biasSpec.SweepsSet [number]<a class="headerlink" href="#biasspec-sweepsset-number" title="Link to this heading">¶</a></h4>
+<p>Sets the number of sweeps for bias spectroscopy to [number].</p>
+<p>Arguments: Number of sweeps (int32)</p>
+<p>Script: <code class="docutils literal notranslate"><span class="pre">biasSpec.SweepsSet</span> <span class="pre">4</span></code></p>
+<p>Python: <code class="docutils literal notranslate"><span class="pre">aunis.bias_spec.sweeps_set(4)</span></code></p>
+</section>
+<section id="biasspec-pointsset-number">
+<h4>biasSpec.PointsSet [number]<a class="headerlink" href="#biasspec-pointsset-number" title="Link to this heading">¶</a></h4>
+<p>Sets the number of points for bias spectroscopy to [number].</p>
+<p>Arguments: Number of points (int32)</p>
+<p>Script: <code class="docutils literal notranslate"><span class="pre">biasSpec.PointsSet</span> <span class="pre">1024</span></code></p>
+<p>Python: <code class="docutils literal notranslate"><span class="pre">aunis.bias_spec.points_set(1024)</span></code></p>
+</section>
+<section id="lockin-freqget">
+<h4>lockin.FreqGet<a class="headerlink" href="#lockin-freqget" title="Link to this heading">¶</a></h4>
+<p>Returns the frequency of the Lock-In (demod. number 1).</p>
+<p>Script: <code class="docutils literal notranslate"><span class="pre">lockin.FreqGet</span></code></p>
+<p>Python: <code class="docutils literal notranslate"><span class="pre">aunis.lockin.freq_get()</span></code></p>
+</section>
+<section id="lockin-freqset-frequency">
+<h4>lockin.FreqSet [frequency]<a class="headerlink" href="#lockin-freqset-frequency" title="Link to this heading">¶</a></h4>
+<p>Sets the frequency of the Lock-In (demod. number 1) to [frequency].</p>
+<p>Arguments: Frequency (Hz) (float32)</p>
+<p>Script: <code class="docutils literal notranslate"><span class="pre">lockin.FreqSet</span> <span class="pre">187.0</span></code></p>
+<p>Python: <code class="docutils literal notranslate"><span class="pre">aunis.lockin.freq_set(187.0)</span></code></p>
+</section>
+<section id="lockin-amplget">
+<h4>lockin.AmplGet<a class="headerlink" href="#lockin-amplget" title="Link to this heading">¶</a></h4>
+<p>Returns the amplitude of the Lock-In (demod. number 1).</p>
+<p>Script: <code class="docutils literal notranslate"><span class="pre">lockin.AmplGet</span></code></p>
+<p>Python: <code class="docutils literal notranslate"><span class="pre">aunis.lockin.ampl_get()</span></code></p>
+</section>
+<section id="lockin-amplset-amplitude">
+<h4>lockin.AmplSet [amplitude]<a class="headerlink" href="#lockin-amplset-amplitude" title="Link to this heading">¶</a></h4>
+<p>Sets the amplitude of the Lock-In (demod. number 1) to [amplitude].</p>
+<p>Arguments: Amplitude (V) (float32)</p>
+<p>Script: <code class="docutils literal notranslate"><span class="pre">lockin.AmplSet</span> <span class="pre">5e-3</span></code></p>
+<p>Python: <code class="docutils literal notranslate"><span class="pre">aunis.lockin.ampl_set(5e-3)</span></code></p>
+</section>
+<section id="lockin-phaseget">
+<h4>lockin.PhaseGet<a class="headerlink" href="#lockin-phaseget" title="Link to this heading">¶</a></h4>
+<p>Returns the phase of the Lock-In (demod. number 1).</p>
+<p>Script: <code class="docutils literal notranslate"><span class="pre">lockin.PhaseGet</span></code></p>
+<p>Python: <code class="docutils literal notranslate"><span class="pre">aunis.lockin.phase_get()</span></code></p>
+</section>
+<section id="lockin-phaseset-phase">
+<h4>lockin.PhaseSet [phase]<a class="headerlink" href="#lockin-phaseset-phase" title="Link to this heading">¶</a></h4>
+<p>Sets the phase of the Lock-In (demod. number 1) to [phase].</p>
+<p>Arguments: Phase (deg) (float32)</p>
+<p>Script: <code class="docutils literal notranslate"><span class="pre">lockin.PhaseSet</span> <span class="pre">55.8</span></code></p>
+<p>Python: <code class="docutils literal notranslate"><span class="pre">aunis.lockin.phase_set(55.8)</span></code></p>
+</section>
+<section id="lockin-modset-status">
+<h4>lockin.ModSet [status]<a class="headerlink" href="#lockin-modset-status" title="Link to this heading">¶</a></h4>
+<p>Sets the status of the Lock-In (demod. number 1) modulation to [status]. [status]: 1 – Modulation ON [status]: 0 – Modulation OFF</p>
+<p>Arguments: Lock-In On/Off (uint32)</p>
+<p>Script: <code class="docutils literal notranslate"><span class="pre">lockin.ModSet</span> <span class="pre">1</span></code></p>
+<p>Python: <code class="docutils literal notranslate"><span class="pre">aunis.lockin.mod_set(1)</span></code></p>
+</section>
+</section>
+<section id="atom-tracking">
+<h3>Atom tracking<a class="headerlink" href="#atom-tracking" title="Link to this heading">¶</a></h3>
+<section id="atomtrack-modset-status">
+<h4>atomtrack.ModSet [status]<a class="headerlink" href="#atomtrack-modset-status" title="Link to this heading">¶</a></h4>
+<p>Turns atom tracking modulation on/off. [status]: 1 – Modulation ON [status]: 0 – Modulation OFF</p>
+<p>Arguments: Status (uint16)</p>
+<p>Script: <code class="docutils literal notranslate"><span class="pre">atomtrack.ModSet</span> <span class="pre">1</span></code></p>
+<p>Python: <code class="docutils literal notranslate"><span class="pre">aunis.atomtrack.mod_set(1)</span></code></p>
+</section>
+<section id="atomtrack-ctrlset-status">
+<h4>atomtrack.CtrlSet [status]<a class="headerlink" href="#atomtrack-ctrlset-status" title="Link to this heading">¶</a></h4>
+<p>Turns atom tracking controller on/off. [status]: 1 – Controller ON [status]: 0 – Controller OFF</p>
+<p>Arguments: Status (uint16)</p>
+<p>Script: <code class="docutils literal notranslate"><span class="pre">atomtrack.CtrlSet</span> <span class="pre">1</span></code></p>
+<p>Python: <code class="docutils literal notranslate"><span class="pre">aunis.atomtrack.ctrl_set(1)</span></code></p>
+</section>
+<section id="atomtrack-driftmeasset-status">
+<h4>atomtrack.DriftMeasSet [status]<a class="headerlink" href="#atomtrack-driftmeasset-status" title="Link to this heading">¶</a></h4>
+<p>Turns atom tracking drift measurement on/off. [status]: 1 – Drift measurement ON [status]: 0 – Drift measurement OFF</p>
+<p>Arguments: Status (uint16)</p>
+<p>Script: <code class="docutils literal notranslate"><span class="pre">atomtrack.DriftMeasSet</span> <span class="pre">1</span></code></p>
+<p>Python: <code class="docutils literal notranslate"><span class="pre">aunis.atomtrack.drift_meas_set(1)</span></code></p>
+</section>
+<section id="atomtrack-driftcomp">
+<h4>atomtrack.DriftComp<a class="headerlink" href="#atomtrack-driftcomp" title="Link to this heading">¶</a></h4>
+<p>Applies the drift measurement to the drift compensation.</p>
+<p>Script: <code class="docutils literal notranslate"><span class="pre">atomtrack.DriftComp</span></code></p>
+<p>Python: <code class="docutils literal notranslate"><span class="pre">aunis.atomtrack.drift_comp()</span></code></p>
+</section>
+</section>
+<section id="tip-position">
+<h3>Tip position<a class="headerlink" href="#tip-position" title="Link to this heading">¶</a></h3>
+<section id="z-get">
+<h4>z.Get<a class="headerlink" href="#z-get" title="Link to this heading">¶</a></h4>
+<p>Returns the vertical tip position in metres.</p>
+<p>Script: <code class="docutils literal notranslate"><span class="pre">z.Get</span></code></p>
+<p>Python: <code class="docutils literal notranslate"><span class="pre">aunis.z.get()</span></code></p>
+</section>
+<section id="z-set-z">
+<h4>z.Set [Z]<a class="headerlink" href="#z-set-z" title="Link to this heading">¶</a></h4>
+<p>Moves the tip to the absolute vertical coordinate [Z] in metres.</p>
+<p>Arguments: z (m) (float32)</p>
+<p>Script: <code class="docutils literal notranslate"><span class="pre">z.Set</span> <span class="pre">50e-9</span></code></p>
+<p>Python: <code class="docutils literal notranslate"><span class="pre">aunis.z.set(50e-9)</span></code></p>
+</section>
+<section id="xy-get">
+<h4>xy.Get<a class="headerlink" href="#xy-get" title="Link to this heading">¶</a></h4>
+<p>Returns the lateral tip coordinates (X, Y) in metres.</p>
+<p>Script: <code class="docutils literal notranslate"><span class="pre">xy.Get</span></code></p>
+<p>Python: <code class="docutils literal notranslate"><span class="pre">aunis.xy.get()</span></code></p>
+</section>
+<section id="xy-set-x-y">
+<h4>xy.Set [X] [Y]<a class="headerlink" href="#xy-set-x-y" title="Link to this heading">¶</a></h4>
+<p>Moves the tip to the absolute lateral coordinates [X] and [Y] in metres.</p>
+<p>Arguments: x (m) (float64), y (m) (float64)</p>
+<p>Script: <code class="docutils literal notranslate"><span class="pre">xy.Set</span> <span class="pre">5e-9</span> <span class="pre">-30e-9</span></code></p>
+<p>Python: <code class="docutils literal notranslate"><span class="pre">aunis.xy.set(5e-9,</span> <span class="pre">-30e-9)</span></code></p>
+</section>
+<section id="x-add-dx">
+<h4>x.Add [dx]<a class="headerlink" href="#x-add-dx" title="Link to this heading">¶</a></h4>
+<p>Moves the tip by [dx] metres along X. Positive values increase X and negative values decrease it. Y stays unchanged.</p>
+<p>Arguments: dx (m) (float64)</p>
+<p>Script: <code class="docutils literal notranslate"><span class="pre">x.Add</span> <span class="pre">100e-12</span></code></p>
+<p>Python: <code class="docutils literal notranslate"><span class="pre">aunis.x.add(100e-12)</span></code></p>
+</section>
+<section id="y-add-dy">
+<h4>y.Add [dy]<a class="headerlink" href="#y-add-dy" title="Link to this heading">¶</a></h4>
+<p>Moves the tip by [dy] metres along Y. Positive values increase Y and negative values decrease it. X stays unchanged.</p>
+<p>Arguments: dy (m) (float64)</p>
+<p>Script: <code class="docutils literal notranslate"><span class="pre">y.Add</span> <span class="pre">-50e-12</span></code></p>
+<p>Python: <code class="docutils literal notranslate"><span class="pre">aunis.y.add(-50e-12)</span></code></p>
+</section>
+<section id="z-add-dz">
+<h4>z.Add [dz]<a class="headerlink" href="#z-add-dz" title="Link to this heading">¶</a></h4>
+<p>Moves the tip by [dz] metres along Z. Positive values increase Z and negative values decrease it. Switch feedback off before moving the tip along Z.</p>
+<p>Arguments: dz (m) (float32)</p>
+<p>Script: <code class="docutils literal notranslate"><span class="pre">z.Add</span> <span class="pre">10e-12</span></code></p>
+<p>Python: <code class="docutils literal notranslate"><span class="pre">aunis.z.add(10e-12)</span></code></p>
+</section>
+<section id="withdraw">
+<h4>withdraw<a class="headerlink" href="#withdraw" title="Link to this heading">¶</a></h4>
+<p>Withdraws the tip.</p>
+<p>Script: <code class="docutils literal notranslate"><span class="pre">withdraw</span></code></p>
+<p>Python: <code class="docutils literal notranslate"><span class="pre">aunis.withdraw()</span></code></p>
+</section>
+</section>
+<section id="drift-compensation">
+<h3>Drift compensation<a class="headerlink" href="#drift-compensation" title="Link to this heading">¶</a></h3>
+<section id="drift-get">
+<h4>drift.Get<a class="headerlink" href="#drift-get" title="Link to this heading">¶</a></h4>
+<p>Returns the status and drift compensation values for x-, y- and z-direction.</p>
+<p>Script: <code class="docutils literal notranslate"><span class="pre">drift.Get</span></code></p>
+<p>Python: <code class="docutils literal notranslate"><span class="pre">aunis.drift.get()</span></code></p>
+</section>
+<section id="drift-set-status-vx-vy-vz">
+<h4>drift.Set [status] [Vx] [Vy] [Vz]<a class="headerlink" href="#drift-set-status-vx-vy-vz" title="Link to this heading">¶</a></h4>
+<p>Sets the values for the drift compensation in x-, y- and z-direction. [status]: 1 – compensation ON, 0 – compensation OFF [Vx]: x-direction [Vy]: y-direction [Vz]: z-direction</p>
+<p>Arguments: Compensation status (uint32), Vx (m/s) (float32), Vy (m/s) (float32), Vz (m/s) (float32)</p>
+<p>Script: <code class="docutils literal notranslate"><span class="pre">drift.Set</span> <span class="pre">1</span> <span class="pre">10e-15</span> <span class="pre">0</span> <span class="pre">30e-15</span></code></p>
+<p>Python: <code class="docutils literal notranslate"><span class="pre">aunis.drift.set(1,</span> <span class="pre">10e-15,</span> <span class="pre">0,</span> <span class="pre">30e-15)</span></code></p>
+</section>
+<section id="drift-correctz-time">
+<h4>drift.correctZ [time]<a class="headerlink" href="#drift-correctz-time" title="Link to this heading">¶</a></h4>
+<p>Estimates and corrects the drift in z-direction by measuring drift for [time] seconds.</p>
+<p>Arguments: Time (s) (uint32)</p>
+<p>Script: <code class="docutils literal notranslate"><span class="pre">drift.correctZ</span> <span class="pre">120</span></code></p>
+<p>Python: <code class="docutils literal notranslate"><span class="pre">aunis.drift.correct_z(120)</span></code></p>
+</section>
+</section>
+</section>
+<section id="adding-scripting-commands">
+<span id="id1"></span><h2>Adding Scripting Commands<a class="headerlink" href="#adding-scripting-commands" title="Link to this heading">¶</a></h2>
+<section id="structure-of-a-registry-entry">
+<h3>Structure of a Registry Entry<a class="headerlink" href="#structure-of-a-registry-entry" title="Link to this heading">¶</a></h3>
+<p>The command system works by mapping command names (the text the user writes in the script) to Python functions or class methods. These can be functions or class methods provided by the Python Interface Package for Nanonis (nanonis_spm), or custom, self-implemented functions for more complex tasks.</p>
+<p>This mapping is stored in <code class="docutils literal notranslate"><span class="pre">FUNCTION_REGISTRY</span></code> in <code class="docutils literal notranslate"><span class="pre">src/aunis/core/registry.py</span></code>, where each entry describes:</p>
+<ul class="simple">
+<li><p>Which function to call</p></li>
+<li><p>What arguments it expects</p></li>
+<li><p>Which arguments are user-provided vs. default</p></li>
+<li><p>How arguments should be converted (type casting)</p></li>
+</ul>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>FUNCTION_REGISTRY = {
+    &quot;command_name&quot;: {
+        &quot;func&quot;: &lt;function_or_method_reference&gt;,
+        &quot;args&quot;: {
+            &quot;arg1_name&quot;: {
+                &quot;type&quot;: &lt;Python_type&gt;,
+                &quot;default&quot;: &lt;default_value&gt;,
+                &quot;user&quot;: &lt;True_or_False&gt;
+            },
+            &quot;arg2_name&quot;: {
+                &quot;type&quot;: &lt;Python_type&gt;,
+                &quot;default&quot;: &lt;default_value&gt;,
+                &quot;user&quot;: &lt;True_or_False&gt;
+            },
+            ...
+        }
+    }
+}
+</pre></div>
+</div>
+</section>
+<section id="functions-and-arguments">
+<h3>Functions and arguments<a class="headerlink" href="#functions-and-arguments" title="Link to this heading">¶</a></h3>
+<p>The <code class="docutils literal notranslate"><span class="pre">func</span></code> entry identifies the function or method to execute. For a standalone function, use the function name. For a class method, use the unbound method, for example <code class="docutils literal notranslate"><span class="pre">nanonis_spm.Nanonis.Bias_Set</span></code>.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">args</span></code> dictionary defines the arguments in the order expected by the function.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">type</span></code> converts the user input to the required type, such as <code class="docutils literal notranslate"><span class="pre">np.int32</span></code> or <code class="docutils literal notranslate"><span class="pre">np.float32</span></code>.</p></li>
+<li><p>When <code class="docutils literal notranslate"><span class="pre">user</span></code> is <code class="docutils literal notranslate"><span class="pre">True</span></code>, the script must supply the argument.</p></li>
+<li><p>When <code class="docutils literal notranslate"><span class="pre">user</span></code> is <code class="docutils literal notranslate"><span class="pre">False</span></code>, Aunis supplies the value stored in <code class="docutils literal notranslate"><span class="pre">default</span></code>.</p></li>
+</ul>
+</section>
+<section id="examples">
+<h3>Examples<a class="headerlink" href="#examples" title="Link to this heading">¶</a></h3>
+<p>These commands are based on Nanonis functions that are provided via the TCP protocol.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&quot;lockin.FreqSet&quot;: {
+    &quot;func&quot;: nanonis_spm.Nanonis.LockIn_ModPhasFreqSet,
+    &quot;args&quot;: {
+        &quot;Modulator number&quot;: {&quot;type&quot;: np.int32, &quot;default&quot;: 1, &quot;user&quot;: False},
+        &quot;Frequency (Hz)&quot;: {&quot;type&quot;: np.float32, &quot;default&quot;: 187.0, &quot;user&quot;: True},
+    },
+}
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&quot;drift.Set&quot;: {
+    &quot;func&quot;: nanonis_spm.Nanonis.Piezo_DriftCompSet,
+    &quot;args&quot;: {
+        &quot;Compensation status&quot;: {&quot;type&quot;: np.uint32, &quot;default&quot;: 1, &quot;user&quot;: True},
+        &quot;Vx (m/s)&quot;: {&quot;type&quot;: np.float32, &quot;default&quot;: 0.0, &quot;user&quot;: True},
+        &quot;Vy (m/s)&quot;: {&quot;type&quot;: np.float32, &quot;default&quot;: 0.0, &quot;user&quot;: True},
+        &quot;Vz (m/s)&quot;: {&quot;type&quot;: np.float32, &quot;default&quot;: 0.0, &quot;user&quot;: True},
+        &quot;Saturation limit (%)&quot;: {&quot;type&quot;: np.float32,
+                                 &quot;default&quot;: 10.0, &quot;user&quot;: False},
+    },
+}
+</pre></div>
+</div>
+<p>This command is based on a custom, self-implemented function.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&quot;bias.Add&quot;: {
+    &quot;func&quot;: Procedures.add_bias,
+    &quot;args&quot;: {
+        &quot;Bias value (V)&quot;: {&quot;type&quot;: np.float32, &quot;default&quot;: 0.1, &quot;user&quot;: True},
+    },
+},
+</pre></div>
+</div>
+</section>
+<section id="making-a-command-available-in-python">
+<h3>Making a Command Available in Python<a class="headerlink" href="#making-a-command-available-in-python" title="Link to this heading">¶</a></h3>
+<p>Registering <code class="docutils literal notranslate"><span class="pre">bias.Add</span></code> makes it available in text scripts and through <code class="docutils literal notranslate"><span class="pre">aunis.call(&quot;bias.Add&quot;,</span> <span class="pre">0.1)</span></code>. To offer the shorter form <code class="docutils literal notranslate"><span class="pre">aunis.bias.add(0.1)</span></code> and enable autocompletion, define a method in <code class="docutils literal notranslate"><span class="pre">BiasNamespace</span></code> in <code class="docutils literal notranslate"><span class="pre">src/aunis/aunis.py</span></code>.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span> <span class="nf">add</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+    <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_value</span><span class="p">(</span><span class="s2">&quot;bias.Add&quot;</span><span class="p">,</span> <span class="n">value</span><span class="p">))</span>
+</pre></div>
+</div>
+<p>Here, <code class="docutils literal notranslate"><span class="pre">_value</span></code> executes the registered command and returns the new bias in volts. For commands that do not return a value, use <code class="docutils literal notranslate"><span class="pre">self._call</span></code> instead.</p>
+</section>
+</section>
+</section>
+
+
+<div class="turn"><a href="gui.html">← Graphical interface</a><a href="python.html">Python API →</a></div>
+</main>
+<aside class="right"><ul>
+<li><a class="reference internal" href="#">Scripting</a><ul>
+<li><a class="reference internal" href="#commands-and-arguments">Commands and arguments</a></li>
+<li><a class="reference internal" href="#lists-and-variables">Lists and variables</a></li>
+<li><a class="reference internal" href="#loops-and-nested-loops">Loops and nested loops</a></li>
+<li><a class="reference internal" href="#command-reference">Command reference</a><ul>
+<li><a class="reference internal" href="#general">General</a><ul>
+<li><a class="reference internal" href="#wait-time">wait [time]</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#feedback">Feedback</a><ul>
+<li><a class="reference internal" href="#fb-get">fb.Get</a></li>
+<li><a class="reference internal" href="#fb-set-status">fb.Set [status]</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#bias-and-current">Bias and current</a><ul>
+<li><a class="reference internal" href="#bias-get">bias.Get</a></li>
+<li><a class="reference internal" href="#bias-set-bias-voltage">bias.Set [bias voltage]</a></li>
+<li><a class="reference internal" href="#bias-add-change">bias.Add [change]</a></li>
+<li><a class="reference internal" href="#current-get">current.Get</a></li>
+<li><a class="reference internal" href="#current-set-current">current.Set [current]</a></li>
+<li><a class="reference internal" href="#current-add-change">current.Add [change]</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#scan">Scan</a><ul>
+<li><a class="reference internal" href="#scan-start">scan.Start</a></li>
+<li><a class="reference internal" href="#scan-wait">scan.Wait</a></li>
+<li><a class="reference internal" href="#scan-positionget">scan.PositionGet</a></li>
+<li><a class="reference internal" href="#scan-positionset-x-y">scan.PositionSet [x] [y]</a></li>
+<li><a class="reference internal" href="#scan-positionadd-dx-dy">scan.PositionAdd [dx] [dy]</a></li>
+<li><a class="reference internal" href="#scan-sizeget">scan.SizeGet</a></li>
+<li><a class="reference internal" href="#scan-sizeset-width-height">scan.SizeSet [width] [height]</a></li>
+<li><a class="reference internal" href="#scan-angleget">scan.AngleGet</a></li>
+<li><a class="reference internal" href="#scan-angleset-angle">scan.AngleSet [angle]</a></li>
+<li><a class="reference internal" href="#scan-pixelsget">scan.PixelsGet</a></li>
+<li><a class="reference internal" href="#scan-pixelsset-pixels-lines">scan.PixelsSet [pixels] [lines]</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#spectroscopy-and-lock-in">Spectroscopy and lock-in</a><ul>
+<li><a class="reference internal" href="#biasspec-start">biasSpec.Start</a></li>
+<li><a class="reference internal" href="#biasspec-limitsget">biasSpec.LimitsGet</a></li>
+<li><a class="reference internal" href="#biasspec-limitsset-start-end">biasSpec.LimitsSet [start] [end]</a></li>
+<li><a class="reference internal" href="#biasspec-sweepsset-number">biasSpec.SweepsSet [number]</a></li>
+<li><a class="reference internal" href="#biasspec-pointsset-number">biasSpec.PointsSet [number]</a></li>
+<li><a class="reference internal" href="#lockin-freqget">lockin.FreqGet</a></li>
+<li><a class="reference internal" href="#lockin-freqset-frequency">lockin.FreqSet [frequency]</a></li>
+<li><a class="reference internal" href="#lockin-amplget">lockin.AmplGet</a></li>
+<li><a class="reference internal" href="#lockin-amplset-amplitude">lockin.AmplSet [amplitude]</a></li>
+<li><a class="reference internal" href="#lockin-phaseget">lockin.PhaseGet</a></li>
+<li><a class="reference internal" href="#lockin-phaseset-phase">lockin.PhaseSet [phase]</a></li>
+<li><a class="reference internal" href="#lockin-modset-status">lockin.ModSet [status]</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#atom-tracking">Atom tracking</a><ul>
+<li><a class="reference internal" href="#atomtrack-modset-status">atomtrack.ModSet [status]</a></li>
+<li><a class="reference internal" href="#atomtrack-ctrlset-status">atomtrack.CtrlSet [status]</a></li>
+<li><a class="reference internal" href="#atomtrack-driftmeasset-status">atomtrack.DriftMeasSet [status]</a></li>
+<li><a class="reference internal" href="#atomtrack-driftcomp">atomtrack.DriftComp</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#tip-position">Tip position</a><ul>
+<li><a class="reference internal" href="#z-get">z.Get</a></li>
+<li><a class="reference internal" href="#z-set-z">z.Set [Z]</a></li>
+<li><a class="reference internal" href="#xy-get">xy.Get</a></li>
+<li><a class="reference internal" href="#xy-set-x-y">xy.Set [X] [Y]</a></li>
+<li><a class="reference internal" href="#x-add-dx">x.Add [dx]</a></li>
+<li><a class="reference internal" href="#y-add-dy">y.Add [dy]</a></li>
+<li><a class="reference internal" href="#z-add-dz">z.Add [dz]</a></li>
+<li><a class="reference internal" href="#withdraw">withdraw</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#drift-compensation">Drift compensation</a><ul>
+<li><a class="reference internal" href="#drift-get">drift.Get</a></li>
+<li><a class="reference internal" href="#drift-set-status-vx-vy-vz">drift.Set [status] [Vx] [Vy] [Vz]</a></li>
+<li><a class="reference internal" href="#drift-correctz-time">drift.correctZ [time]</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a class="reference internal" href="#adding-scripting-commands">Adding Scripting Commands</a><ul>
+<li><a class="reference internal" href="#structure-of-a-registry-entry">Structure of a Registry Entry</a></li>
+<li><a class="reference internal" href="#functions-and-arguments">Functions and arguments</a></li>
+<li><a class="reference internal" href="#examples">Examples</a></li>
+<li><a class="reference internal" href="#making-a-command-available-in-python">Making a Command Available in Python</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</aside>
+</div>
+<footer>Aunis 1.0.0 &nbsp; · &nbsp; <a href="genindex.html">General index</a> &nbsp; · &nbsp; <a href="index.html#how-to-cite-aunis">Citation</a> · <a href="index.html#support-and-contributions">Contact</a> · <a href="https://github.com/EsatLab/Aunis">GitHub</a>
+<div>© 2027 Taner Esat · <a href="http://www.esat-lab.com/">Esat Lab</a> · <a href="https://www.fz-juelich.de/en/pgi/pgi-3">PGI-3</a> · <a href="https://www.fz-juelich.de/en">Forschungszentrum Jülich</a></div>
+</footer>
+  </body>
+</html>

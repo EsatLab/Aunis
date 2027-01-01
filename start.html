@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="./">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
+
+    <title>Getting started &#8212; Aunis</title>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=649a27d8" />
+    <link rel="stylesheet" type="text/css" href="_static/basic.css?v=fb9458d3" />
+    <link rel="stylesheet" type="text/css" href="_static/site.css?v=46dd5021" />
+    <script src="_static/documentation_options.js?v=a12e3537"></script>
+    <script src="_static/doctools.js?v=9a2dae69"></script>
+    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/site.js?v=a98789dd"></script>
+    <link rel="icon" href="_static/aunis.svg"/>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Graphical interface" href="gui.html" />
+    <link rel="prev" title="Aunis" href="index.html" />
+<script>document.documentElement.dataset.mode=localStorage.getItem('aunis-mode')||'light'</script>
+
+  </head><body>
+<header><div class="top">
+<a class="brand" href="index.html"><img src="_static/aunis.svg" alt="">Aunis <small>1.0.0</small></a>
+<nav><a href="#" aria-current="page">Getting started</a><a href="gui.html" >Graphical interface</a><a href="scripting.html" >Scripting</a><a href="python.html" >Python API</a><a href="api.html" >API reference</a></nav>
+<form action="search.html" role="search"><input type="search" name="q" placeholder="Search docs" aria-label="Search documentation"></form>
+<button id="mode" title="Switch color theme" aria-label="Switch color theme">◐</button>
+</div></header>
+
+<div class="frame ">
+
+<aside><ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Getting started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gui.html">Graphical interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="scripting.html">Scripting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="python.html">Python API</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="api.html">API reference</a></li>
+</ul>
+</aside>
+
+<main role="main">
+
+  <section id="getting-started">
+<h1>Getting started<a class="headerlink" href="#getting-started" title="Link to this heading">¶</a></h1>
+<p>Aunis requires Python 3.10 or later. To communicate with a microscope, use a Nanonis Mimea system with the programming interface enabled.</p>
+<section id="installation">
+<h2>Installation<a class="headerlink" href="#installation" title="Link to this heading">¶</a></h2>
+<p>From the repository root, install Aunis into the environment used by your editor or notebook kernel. For the graphical interface and Python API, run</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span><span class="s2">&quot;.[gui]&quot;</span>
+</pre></div>
+</div>
+<p>For the Python API alone, use the following command.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span>.
+</pre></div>
+</div>
+<p>An editable installation uses your working copy. Omit <code class="docutils literal notranslate"><span class="pre">-e</span></code> for a regular installation. No changes to PYTHONPATH are needed.</p>
+</section>
+<section id="launching-the-gui">
+<h2>Launching the GUI<a class="headerlink" href="#launching-the-gui" title="Link to this heading">¶</a></h2>
+<p>Run any one of these commands. The last one requires the repository root as the working directory.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>aunis-gui
+python<span class="w"> </span>-m<span class="w"> </span>aunis.gui
+python<span class="w"> </span>run_gui.py
+</pre></div>
+</div>
+</section>
+<section id="first-connection">
+<h2>First connection<a class="headerlink" href="#first-connection" title="Link to this heading">¶</a></h2>
+<p>Enable the TCP interface in Nanonis. In Settings, enter the matching host and port. The Python defaults are 127.0.0.1 and 6501. Press Connect and check the displayed bias and current. To read the bias in the script editor, enter <code class="docutils literal notranslate"><span class="pre">bias.Get</span></code> and press Run.</p>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p>Examples that change setpoints, move the tip or initiate measurements affect the connected instrument. Check the settings and units before running them. Use the Nanonis simulator for practice. The documentation and tests require no instrument.</p>
+</div>
+<p>If the connection fails, check that Nanonis is listening on the configured port and that the port is available. If Python cannot import Aunis, verify that the interpreter is the one used for installation.</p>
+</section>
+</section>
+
+
+<div class="turn"><a href="index.html">← Aunis</a><a href="gui.html">Graphical interface →</a></div>
+</main>
+<aside class="right"><ul>
+<li><a class="reference internal" href="#">Getting started</a><ul>
+<li><a class="reference internal" href="#installation">Installation</a></li>
+<li><a class="reference internal" href="#launching-the-gui">Launching the GUI</a></li>
+<li><a class="reference internal" href="#first-connection">First connection</a></li>
+</ul>
+</li>
+</ul>
+</aside>
+</div>
+<footer>Aunis 1.0.0 &nbsp; · &nbsp; <a href="genindex.html">General index</a> &nbsp; · &nbsp; <a href="index.html#how-to-cite-aunis">Citation</a> · <a href="index.html#support-and-contributions">Contact</a> · <a href="https://github.com/EsatLab/Aunis">GitHub</a>
+<div>© 2027 Taner Esat · <a href="http://www.esat-lab.com/">Esat Lab</a> · <a href="https://www.fz-juelich.de/en/pgi/pgi-3">PGI-3</a> · <a href="https://www.fz-juelich.de/en">Forschungszentrum Jülich</a></div>
+</footer>
+  </body>
+</html>
